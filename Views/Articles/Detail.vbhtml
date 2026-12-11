@@ -226,6 +226,52 @@ End Code
         max-width: 100%;
         height: auto;
     }
+
+    /* Videos in articles: YouTube embeds and MP4 files from Drive (inserted by Admin › Manage article) */
+    .ib-post #article .ib-video {
+        position: relative;
+        margin: 18px 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 6px 18px rgba(51, 11, 63, .15);
+    }
+
+        .ib-post #article .ib-video iframe,
+        .ib-post #article iframe[src*="youtube.com/embed"],
+        .ib-post #article iframe[src*="youtube-nocookie.com/embed"] {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
+
+        .ib-post #article .ib-video video {
+            display: block;
+            width: 100%;
+            max-height: 80vh;
+            background: #000;
+        }
+
+    .ib-post #article .ib-video-vertical {
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        .ib-post #article .ib-video-vertical iframe {
+            aspect-ratio: 9 / 16;
+        }
+
+    .ib-post #article .ib-audio {
+        margin: 14px 0;
+    }
+
+        .ib-post #article .ib-audio audio {
+            display: block;
+            width: 100%;
+        }
     /* Products in this story */
     .ib-feat {
         background: var(--ib-y);

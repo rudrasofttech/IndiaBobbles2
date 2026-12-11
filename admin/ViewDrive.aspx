@@ -71,6 +71,17 @@
         .dv-items.list .thumb { width: 36px; height: 36px; border-radius: 6px; background: var(--bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .dv-items.list .thumb img { width: 100%; height: 100%; object-fit: cover; }
         .dv-items.list .thumb .fa-folder { color: #f5b400; font-size: 1.4rem; }
+        /* Video / audio files */
+        .dv-items .thumb .fa-film, .dv-items .thumb .fa-music { color: var(--p); }
+        .dv-items.grid .thumb .fa-film, .dv-items.grid .thumb .fa-music { font-size: 2.6rem; }
+        .dv-items.grid .thumb.media { background: linear-gradient(135deg, #fff4cc, #f3e6f7); }
+        .dv-items .badge-media { position: absolute; top: 6px; right: 6px; background: var(--p); color: var(--y); font-size: .6rem; font-weight: 800; border-radius: 8px; padding: 1px 6px; letter-spacing: .5px; }
+        .dv-prev video { width: 100%; height: 100%; background: #000; }
+        .dv-prev audio { width: 92%; }
+        .dv-prog { width: min(320px, 70vw); height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+        .dv-prog i { display: block; height: 100%; width: 0; background: var(--p); transition: width .2s; }
+        .dv-busy .dv-busy-in { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+        .dv-busy small { font-weight: 400; color: var(--mut); }
         .dv-items.list .nm { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .dv-items.list .meta { font-size: .78rem; color: var(--mut); white-space: nowrap; }
 
@@ -140,7 +151,7 @@
                     <button type="button" id="sideToggle" title="Show / hide the details panel (I)"><i class="fa fa-columns"></i></button>
                 </div>
                 <button type="button" class="btn btn-ib-o btn-sm" id="newFolderBtn"><i class="fa fa-folder-o"></i> New folder</button>
-                <button type="button" class="btn btn-ib btn-sm" id="uploadBtn"><i class="fa fa-upload"></i> Upload images</button>
+                <button type="button" class="btn btn-ib btn-sm" id="uploadBtn" title="Images up to 5 MB · MP4 / MP3 up to 50 MB"><i class="fa fa-upload"></i> Upload files</button>
             </div>
         </div>
 
@@ -158,7 +169,7 @@
 
         <!-- Hidden controls used by the toolbar / details pane -->
         <div class="d-none">
-            <asp:FileUpload ID="UploadInput" runat="server" ClientIDMode="Static" AllowMultiple="true" accept="image/jpeg,image/png,image/gif,image/webp" />
+            <asp:FileUpload ID="UploadInput" runat="server" ClientIDMode="Static" AllowMultiple="true" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,.mp4,audio/mpeg,.mp3" />
             <asp:Button ID="UploadButton" runat="server" ClientIDMode="Static" Text="Upload" />
             <asp:HiddenField ID="TargetHidden" runat="server" ClientIDMode="Static" />
             <asp:HiddenField ID="NewNameHidden" runat="server" ClientIDMode="Static" />
@@ -170,7 +181,7 @@
         <div class="dv-body">
             <!-- ============ Items ============ -->
             <div class="dv-main" id="dvMain">
-                <div class="dv-summary"><asp:Literal ID="SummaryLiteral" runat="server" /> · drop images anywhere or paste with Ctrl+V</div>
+                <div class="dv-summary"><asp:Literal ID="SummaryLiteral" runat="server" /> · drop images, MP4 videos or MP3 files anywhere, or paste an image with Ctrl+V</div>
                 <div class="dv-items grid" id="dvItems">
                     <asp:Repeater ID="FolderRepeater" runat="server">
                         <ItemTemplate>
@@ -187,9 +198,10 @@
                         <ItemTemplate>
                             <div class="it" tabindex="0" data-kind="file" data-name='<%#: Eval("Name") %>' data-rel='<%#: Eval("Rel") %>'
                                  data-url='<%#: Eval("Url") %>' data-size='<%# Eval("Size") %>' data-sizetext='<%#: Eval("SizeText") %>'
-                                 data-img='<%# If(CBool(Eval("IsImage")), "1", "0") %>' data-ext='<%#: Eval("Ext") %>'
+                                 data-img='<%# If(CBool(Eval("IsImage")), "1", "0") %>' data-media='<%#: Eval("Kind") %>' data-ext='<%#: Eval("Ext") %>'
                                  data-mod='<%# Convert.ToDateTime(Eval("Modified")).ToString("yyyy-MM-ddTHH:mm:ss") %>'>
-                                <div class="thumb"><%# If(CBool(Eval("IsImage")), "<img loading=""lazy"" alt="""" src=""" & HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Url"))) & """ />", "<i class=""fa fa-file-o""></i>") %></div>
+                                <div class="thumb<%# If(CStr(Eval("Kind")) = "video" OrElse CStr(Eval("Kind")) = "audio", " media", "") %>"><%# If(CBool(Eval("IsImage")), "<img loading=""lazy"" alt="""" src=""" & HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("Url"))) & """ />", If(CStr(Eval("Kind")) = "video", "<i class=""fa fa-film""></i>", If(CStr(Eval("Kind")) = "audio", "<i class=""fa fa-music""></i>", "<i class=""fa fa-file-o""></i>"))) %></div>
+                                <%# If(CStr(Eval("Kind")) = "video" OrElse CStr(Eval("Kind")) = "audio", "<span class=""badge-media"">" & HttpUtility.HtmlEncode(Eval("Ext")) & "</span>", "") %>
                                 <div class="nm"><%#: Eval("Name") %></div>
                                 <div class="meta"><%#: Eval("SizeText") %></div>
                             </div>
@@ -198,7 +210,7 @@
                 </div>
                 <asp:Panel ID="EmptyPanel" runat="server" CssClass="dv-empty" Visible="false">
                     <i class="fa fa-folder-open-o"></i>
-                    This folder is empty.<br />Drag images here, or click <b>Upload images</b>.
+                    This folder is empty.<br />Drag images, MP4 videos or MP3 files here, or click <b>Upload files</b>.
                 </asp:Panel>
                 <div class="dv-empty d-none" id="noMatch"><i class="fa fa-search"></i>Nothing here matches your filter.</div>
             </div>
@@ -206,7 +218,7 @@
             <!-- ============ Details ============ -->
             <aside class="dv-side" id="dvSide">
                 <button type="button" class="dv-close" id="sideClose" title="Close details (Esc)" aria-label="Close details"><i class="fa fa-times"></i></button>
-                <div class="none" id="sideNone"><i class="fa fa-hand-pointer-o"></i>Click an image to see its link, size and options.<br /><br />Double-click a folder to open it.</div>
+                <div class="none" id="sideNone"><i class="fa fa-hand-pointer-o"></i>Click a file to see its link, size and options.<br /><br />Double-click a folder to open it.</div>
                 <div id="sideDetail" class="d-none">
                     <div class="dv-prev" id="sPrev"></div>
                     <h3 id="sName"></h3>
@@ -214,8 +226,8 @@
                     <div id="sFileOnly">
                         <div class="dv-url"><input type="text" id="sUrl" readonly="readonly" aria-label="Image link" /><button type="button" id="copyUrl" title="Copy link"><i class="fa fa-clone"></i></button></div>
                         <div class="dv-acts">
-                            <button type="button" class="btn btn-ib full dv-use" id="useBtn"><i class="fa fa-check"></i> Use this image</button>
-                            <button type="button" class="btn btn-ib-o" id="copyTag" title="Copy an &lt;img&gt; tag for articles"><i class="fa fa-code"></i> Copy &lt;img&gt;</button>
+                            <button type="button" class="btn btn-ib full dv-use" id="useBtn"><i class="fa fa-check"></i> <span id="useLbl">Use this image</span></button>
+                            <button type="button" class="btn btn-ib-o" id="copyTag" title="Copy the HTML to paste into an article"><i class="fa fa-code"></i> <span id="tagLbl">Copy &lt;img&gt;</span></button>
                             <a class="btn btn-ib-o" id="openFile" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Open</a>
                             <button type="button" class="btn btn-ib-o" id="renameBtn"><i class="fa fa-i-cursor"></i> Rename</button>
                             <button type="button" class="btn btn-ib-o danger" id="deleteBtn"><i class="fa fa-trash"></i> Delete</button>
@@ -231,13 +243,20 @@
             </aside>
         </div>
 
-        <div class="dv-drop" id="dvDrop"><i class="fa fa-cloud-upload"></i>Drop images to upload<small>JPG, PNG, GIF or WebP · up to 5 MB each</small></div>
-        <div class="dv-busy" id="dvBusy"><i class="fa fa-spinner fa-spin"></i> Uploading…</div>
+        <div class="dv-drop" id="dvDrop"><i class="fa fa-cloud-upload"></i>Drop files to upload<small>JPG, PNG, GIF or WebP up to 5 MB · MP4 video or MP3 audio up to 50 MB</small></div>
+        <div class="dv-busy" id="dvBusy">
+            <div class="dv-busy-in">
+                <div><i class="fa fa-spinner fa-spin"></i> <span id="busyTxt">Uploading…</span></div>
+                <div class="dv-prog"><i id="busyBar"></i></div>
+                <small>Keep this window open. Big videos can take a few minutes.</small>
+            </div>
+        </div>
     </form>
 
     <script>
         (function () {
             var MAX = 5 * 1024 * 1024, OK_EXT = /\.(jpe?g|png|gif|webp)$/i, OK_TYPE = /^image\/(jpeg|png|gif|webp)$/i;
+            var MAX_MEDIA = 50 * 1024 * 1024, MEDIA_EXT = /\.(mp4|mp3)$/i;
             var inFrame = window.self !== window.top;
             if (inFrame) document.body.classList.add('in-frame');
 
@@ -258,12 +277,15 @@
 
             function sortItems() {
                 var how = $('dvSort').value; store('ibDriveSort', how);
-                var cmp = {
+                var cmps = {
                     name: function (a, b) { return a.dataset.name.localeCompare(b.dataset.name, undefined, { numeric: true }); },
                     'new': function (a, b) { return b.dataset.mod.localeCompare(a.dataset.mod); },
                     size: function (a, b) { return (+b.dataset.size) - (+a.dataset.size); }
-                }[how];
-                var folders = items.filter(function (i) { return i.dataset.kind === 'folder'; }).sort(how === 'size' ? cmp.name : cmp);
+                };
+                var cmp = cmps[how] || cmps['new'];
+                // Folders have no size, so "Largest first" lists them by name.
+                // (Before: cmp.name read the function's *name* – the text "size" – and the script stopped here.)
+                var folders = items.filter(function (i) { return i.dataset.kind === 'folder'; }).sort(how === 'size' ? cmps.name : cmp);
                 var files = items.filter(function (i) { return i.dataset.kind === 'file'; }).sort(cmp);
                 folders.concat(files).forEach(function (i) { box.appendChild(i); });   // folders always first
             }
@@ -296,8 +318,14 @@
                     $('sMeta').innerHTML = '<dt>Contains</dt><dd>' + d.count + ' item' + (d.count === '1' ? '' : 's') + '</dd><dt>Modified</dt><dd>' + mod + '</dd>';
                     $('openFolder').href = d.href;
                 } else {
-                    $('sPrev').innerHTML = d.img === '1' ? '<img alt="" src="' + esc(d.url) + '" />' : '<i class="fa fa-file-o" style="color:#b4a6bd"></i>';
-                    $('sMeta').innerHTML = '<dt>Type</dt><dd>' + esc(d.ext) + '</dd><dt>Size</dt><dd>' + esc(d.sizetext) + '</dd><dt>Dimensions</dt><dd id="sDim">…</dd><dt>Uploaded</dt><dd>' + mod + '</dd>';
+                    var media = d.media || '';
+                    $('sPrev').innerHTML = d.img === '1' ? '<img alt="" src="' + esc(d.url) + '" />'
+                        : media === 'video' ? '<video controls preload="metadata" playsinline src="' + esc(d.url) + '"></video>'
+                        : media === 'audio' ? '<audio controls preload="metadata" src="' + esc(d.url) + '"></audio>'
+                        : '<i class="fa fa-file-o" style="color:#b4a6bd"></i>';
+                    $('useLbl').textContent = media === 'video' ? 'Use this video' : media === 'audio' ? 'Use this audio' : 'Use this image';
+                    $('tagLbl').textContent = media === 'video' ? 'Copy <video>' : media === 'audio' ? 'Copy <audio>' : 'Copy <img>';
+                    $('sMeta').innerHTML = '<dt>Type</dt><dd>' + esc(d.ext) + '</dd><dt>Size</dt><dd>' + esc(d.sizetext) + '</dd><dt>' + (media === 'video' || media === 'audio' ? 'Length' : 'Dimensions') + '</dt><dd id="sDim">…</dd><dt>Uploaded</dt><dd>' + mod + '</dd>';
                     $('sUrl').value = d.url;
                     $('openFile').href = d.url;
                     var img = $('sPrev').querySelector('img');
@@ -308,6 +336,15 @@
                         if (img.naturalWidth > 2400) warn.push('Wider than 2400 px – 1200–1600 px is plenty for the website.');
                         $('sWarn').innerHTML = warn.join('<br>'); $('sWarn').style.display = warn.length ? '' : 'none';
                     }; else { $('sDim').textContent = '–'; $('sWarn').style.display = 'none'; }
+                    var av = $('sPrev').querySelector('video, audio');
+                    if (av) av.addEventListener('loadedmetadata', function () {
+                        var s = Math.round(av.duration || 0), dim = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+                        if (av.videoWidth) dim += ' · ' + av.videoWidth + ' × ' + av.videoHeight + ' px';
+                        $('sDim').textContent = dim;
+                        var warn = [];
+                        if (+d.size > 20 * 1024 * 1024) warn.push('Over 20 MB – fine on Wi-Fi, but slow on mobile data. For long videos, YouTube is a better choice.');
+                        $('sWarn').innerHTML = warn.join('<br>'); $('sWarn').style.display = warn.length ? '' : 'none';
+                    });
                 }
             }
             // ---------- Show / hide the details panel ----------
@@ -328,7 +365,7 @@
                 it.addEventListener('click', function () { select(it); });
                 it.addEventListener('dblclick', function () {
                     if (it.dataset.kind === 'folder') location.href = it.dataset.href;
-                    else if (inFrame) use(it.dataset.url); else window.open(it.dataset.url, '_blank');
+                    else if (inFrame) use(it.dataset.url, it.dataset.media); else window.open(it.dataset.url, '_blank');
                 });
             });
             select(null);
@@ -340,12 +377,18 @@
                 else { prompt('Copy:', text); }
             }
             $('copyUrl').addEventListener('click', function () { copy($('sUrl').value, this); });
+            // Same HTML the article editor inserts (keep in step with Admin.Master)
+            function mediaTag(url, media, label) {
+                if (media === 'video') return '<div class="ib-video ib-video-file"><video controls preload="metadata" playsinline src="' + url + '"></video></div>';
+                if (media === 'audio') return '<div class="ib-audio"><audio controls preload="metadata" src="' + url + '"></audio></div>';
+                return '<img src="' + url + '" alt="' + label + '" style="max-width:100%;height:auto;" />';
+            }
             $('copyTag').addEventListener('click', function () {
                 var alt = sel.dataset.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-                copy('<img src="' + sel.dataset.url + '" alt="' + alt + '" style="max-width:100%;height:auto;" />', this);
+                copy(mediaTag(sel.dataset.url, sel.dataset.media, alt), this);
             });
-            function use(url) { window.parent.postMessage({ type: 'ib-drive-pick', url: url }, location.origin); }
-            $('useBtn').addEventListener('click', function () { if (sel) use(sel.dataset.url); });
+            function use(url, media) { window.parent.postMessage({ type: 'ib-drive-pick', url: url, media: media || 'image' }, location.origin); }
+            $('useBtn').addEventListener('click', function () { if (sel) use(sel.dataset.url, sel.dataset.media); });
 
             // ---------- Rename / delete ----------
             function rename() {
@@ -362,7 +405,7 @@
                 if (!sel) return;
                 var d = sel.dataset;
                 var msg = d.kind === 'folder' ? 'Delete the folder "' + d.name + '"? (Only empty folders can be deleted.)'
-                    : 'Delete "' + d.name + '"?\n\nAny product or article using this image will show a broken picture. This cannot be undone.';
+                    : 'Delete "' + d.name + '"?\n\nAny product or article using this file will show it broken. This cannot be undone.';
                 if (!confirm(msg)) return;
                 $('TargetHidden').value = d.rel;
                 $('DeleteButton').click();
@@ -387,7 +430,13 @@
             function upload(fileList) {
                 var good = new DataTransfer(), bad = [];
                 Array.prototype.forEach.call(fileList, function (f) {
-                    if (!OK_EXT.test(f.name) && !OK_TYPE.test(f.type)) bad.push(esc(f.name) + ' (not a JPG, PNG, GIF or WebP image)');
+                    if (MEDIA_EXT.test(f.name)) {
+                        // MP4 video / MP3 audio – up to 50 MB
+                        if (f.size > MAX_MEDIA) bad.push(esc(f.name) + ' (' + (f.size / 1048576).toFixed(1) + ' MB – max 50 MB. Upload long videos to YouTube instead)');
+                        else good.items.add(f);
+                        return;
+                    }
+                    if (!OK_EXT.test(f.name) && !OK_TYPE.test(f.type)) bad.push(esc(f.name) + ' (not a JPG, PNG, GIF, WebP, MP4 or MP3 file)');
                     else if (!OK_TYPE.test(f.type)) bad.push(esc(f.name) + ' (not an image)');
                     else if (f.size > MAX) bad.push(esc(f.name) + ' (' + (f.size / 1048576).toFixed(1) + ' MB – max 5 MB)');
                     else {
@@ -400,7 +449,39 @@
                 if (!good.files.length) return;
                 $('UploadInput').files = good.files;
                 $('dvBusy').classList.add('show');
-                $('UploadButton').click();
+                sendWithProgress();
+            }
+
+            // Send the upload in the background so we can show a progress bar (videos are big).
+            // The server keeps the result for the next page load; then we simply reload this folder.
+            // Falls back to a normal postback if the browser can't do it.
+            function sendWithProgress() {
+                var form = document.forms[0], btn = $('UploadButton');
+                if (!window.FormData || !window.XMLHttpRequest) { btn.click(); return; }
+                var fd = new FormData(form);
+                fd.append(btn.name, btn.value);
+                fd.append('ibAjax', '1');
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', form.action || location.href);
+                xhr.upload.onprogress = function (e) {
+                    if (!e.lengthComputable) return;
+                    var pc = Math.round(e.loaded / e.total * 100);
+                    $('busyBar').style.width = pc + '%';
+                    $('busyTxt').textContent = pc < 100 ? 'Uploading… ' + pc + '% (' + (e.loaded / 1048576).toFixed(1) + ' of ' + (e.total / 1048576).toFixed(1) + ' MB)' : 'Saving…';
+                };
+                xhr.onload = function () {
+                    if (xhr.status >= 200 && xhr.status < 400) { location.replace(location.href.split('#')[0]); return; }
+                    failed(xhr.status === 404 || xhr.status === 413 ? 'the file is bigger than the server allows' : 'server error ' + xhr.status);
+                };
+                xhr.onerror = function () { failed('the connection was lost'); };
+                xhr.send(fd);
+            }
+            function failed(why) {
+                $('dvBusy').classList.remove('show');
+                $('busyBar').style.width = '0';
+                $('busyTxt').textContent = 'Uploading…';
+                $('UploadInput').value = '';
+                flash('Upload failed – ' + esc(why) + '. Please try again.');
             }
             $('uploadBtn').addEventListener('click', function () { $('UploadInput').value = ''; $('UploadInput').click(); });
             $('UploadInput').addEventListener('change', function () { if (this.files.length && !$('dvBusy').classList.contains('show')) upload(this.files); });

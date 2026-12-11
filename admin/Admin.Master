@@ -72,7 +72,7 @@
                     <div class="modal-dialog modal-xl modal-dialog-centered">
                         <div class="modal-content" style="overflow:hidden;">
                             <div class="modal-header" style="background:#330B3F;color:#fff;">
-                                <h5 class="modal-title" id="driveModalLabel"><i class="fa fa-folder-open" style="color:#ffc107;"></i> Drive <small style="font-size:.75rem;opacity:.75;font-weight:400;">– double-click an image (or “Use this image”) to insert it</small></h5>
+                                <h5 class="modal-title" id="driveModalLabel"><i class="fa fa-folder-open" style="color:#ffc107;"></i> Drive <small style="font-size:.75rem;opacity:.75;font-weight:400;">– double-click a file (or “Use this …”) to insert it · images, MP4 videos, MP3 audio</small></h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body p-0">
@@ -108,11 +108,14 @@
             });
             window.addEventListener('message', function (e) {
                 if (e.origin !== location.origin || !e.data || e.data.type !== 'ib-drive-pick') return;
-                var url = e.data.url, f = lastField;
+                var url = e.data.url, media = e.data.media || 'image', f = lastField;
                 if (f) {
                     if (f.tagName === 'TEXTAREA') {
-                        // In a text area (articles, emails) insert an image tag at the cursor
-                        var tag = '<img src="' + url + '" alt="" style="max-width:100%;height:auto;" />';
+                        // In a text area (articles, emails) insert an image / video / audio tag at the cursor.
+                        // Kept on one line: the article page turns line breaks into <br />.
+                        var tag = media === 'video' ? '<div class="ib-video ib-video-file"><video controls preload="metadata" playsinline src="' + url + '"></video></div>\n'
+                            : media === 'audio' ? '<div class="ib-audio"><audio controls preload="metadata" src="' + url + '"></audio></div>\n'
+                            : '<img src="' + url + '" alt="" style="max-width:100%;height:auto;" />';
                         var s = f.selectionStart || 0, en = f.selectionEnd || 0;
                         f.value = f.value.substring(0, s) + tag + f.value.substring(en);
                         f.selectionStart = f.selectionEnd = s + tag.length;
@@ -123,7 +126,7 @@
                     f.dispatchEvent(new Event('change', { bubbles: true }));
                 } else if (navigator.clipboard) {
                     navigator.clipboard.writeText(url);
-                    alert('Image link copied – paste it where you need it.');
+                    alert('Link copied – paste it where you need it.');
                 }
                 var m = document.getElementById('driveModal');
                 if (m && window.bootstrap) bootstrap.Modal.getOrCreateInstance(m).hide();

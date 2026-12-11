@@ -86,18 +86,21 @@
                             <span class="sep"></span>
                             <button type="button" data-ins="a" title="Link"><i class="fa fa-link"></i></button>
                             <button type="button" data-ins="img" title="Image"><i class="fa fa-image"></i></button>
+                            <button type="button" data-ins="youtube" title="Embed a YouTube video"><i class="fa fa-youtube-play"></i> YouTube</button>
+                            <button type="button" data-ins="video" title="MP4 video from Drive"><i class="fa fa-film"></i> Video</button>
+                            <button type="button" data-ins="audio" title="MP3 audio from Drive"><i class="fa fa-music"></i> Audio</button>
                             <button type="button" data-ins="product" title="Link to a product"><i class="fa fa-shopping-bag"></i> Product</button>
                             <button type="button" data-ins="hr" title="Divider">―</button>
                             <span class="sep"></span>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#driveModal" title="Find an image in Drive"><i class="fa fa-folder-open"></i> Drive</button>
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#driveModal" title="Find an image, MP4 video or MP3 file in Drive (upload new ones there)"><i class="fa fa-folder-open"></i> Drive</button>
                         </div>
                         <asp:TextBox CssClass="form-control body-in" ID="TextTextBox" ClientIDMode="Static" TextMode="MultiLine" Rows="22" runat="server" />
                         <asp:RequiredFieldValidator ID="TextReqVal" ValidationGroup="VideoGrp" ControlToValidate="TextTextBox" runat="server"
                             ErrorMessage="Article text is required" CssClass="validate" Display="Dynamic" SetFocusOnError="True" />
-                        <div class="hint">Select some text, then click a button to wrap it. Copy image addresses from Drive.</div>
+                        <div class="hint">Select some text, then click a button to wrap it. <b>YouTube</b> embeds a video from a YouTube link; <b>Video</b> / <b>Audio</b> add an MP4 or MP3 from Drive (upload it there first, up to 50 MB).</div>
                     </div>
                     <div id="tabPreview" class="d-none">
-                        <iframe id="pvFrame" class="ma-frame" title="Article preview" sandbox=""></iframe>
+                        <iframe id="pvFrame" class="ma-frame" title="Article preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
                     </div>
                 </div>
             </div>
@@ -287,6 +290,16 @@
                     var alt = prompt('Describe the image in a few words (helps Google and screen readers)', '') || '';
                     wrap('<img src="' + u.replace(/"/g, '') + '" alt="' + alt.replace(/"/g, '') + '" style="max-width:100%;height:auto;" />\n', '', '');
                 },
+                youtube: function () {
+                    var u = prompt('Paste the YouTube link\n(from Share, the address bar, a Shorts link or an embed link)'); if (!u) return;
+                    var v = parseYouTube(u);
+                    if (!v) { alert('That doesn\'t look like a YouTube video link.\n\nExample: https://www.youtube.com/watch?v=dQw4w9WgXcQ or https://youtu.be/dQw4w9WgXcQ'); return; }
+                    var title = (prompt('Video title (read out by screen readers)', $t.val() || '') || 'YouTube video').replace(/"/g, '');
+                    wrap('<div class="ib-video' + (v.vertical ? ' ib-video-vertical' : '') + '"><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + (v.start ? '?start=' + v.start : '') +
+                        '" title="' + title + '" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>\n', '', '');
+                },
+                video: function () { fromDrive('video', /\.mp4(?:[?#]|$)/i, 'MP4'); },
+                audio: function () { fromDrive('audio', /\.mp3(?:[?#]|$)/i, 'MP3'); },
                 product: function () {
                     var u = prompt('Product page address', 'https://www.indiabobbles.com/product/'); if (!u) return;
                     wrap('<p><a href="' + u.replace(/"/g, '') + '" class="btn btn-warning">', '</a></p>\n', 'Buy this bobblehead');
@@ -294,17 +307,60 @@
             };
             $('.ma-tools [data-ins]').on('click', function () { SNIP[$(this).data('ins')](); });
 
+            // ---------- Videos ----------
+            // Accepts watch?v=, youtu.be/, /shorts/, /embed/, /live/ links (or just the 11-letter id). Keeps a start time (t= / start=).
+            function parseYouTube(u) {
+                u = (u || '').trim();
+                var m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+                var id = m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : null);
+                if (!id) return null;
+                var start = 0, t = u.match(/[?&#](?:t|start)=([0-9hms]+)/i);
+                if (t) {
+                    var p = t[1].match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
+                    if (p) start = (+p[1] || 0) * 3600 + (+p[2] || 0) * 60 + (+p[3] || 0);
+                }
+                return { id: id, start: start, vertical: /\/shorts\//i.test(u) };
+            }
+            // MP4 / MP3 stored in Drive: paste its address, or leave it empty to open Drive and pick ("Use this video" inserts it here).
+            function fromDrive(kind, rx, label) {
+                var u = prompt(label + ' address from Drive.\n\nLeave this empty and press OK to open Drive – upload or pick the file there and click "Use this ' + kind + '".');
+                if (u === null) return;
+                u = u.trim().replace(/"/g, '');
+                if (!u) {
+                    $b.focus();     // Drive inserts into the last text box you were in
+                    var m = document.getElementById('driveModal');
+                    if (m && window.bootstrap) bootstrap.Modal.getOrCreateInstance(m).show();
+                    return;
+                }
+                if (!rx.test(u) && !confirm('That address doesn\'t end in .' + label.toLowerCase() + '. Insert it anyway?')) return;
+                if (kind === 'video') {
+                    var poster = (prompt('Optional: cover image shown before the video plays (image address from Drive). Leave empty for none.', '') || '').trim().replace(/"/g, '');
+                    wrap('<div class="ib-video ib-video-file"><video controls preload="metadata" playsinline src="' + u + '"' + (poster ? ' poster="' + poster + '"' : '') + '></video></div>\n', '', '');
+                } else {
+                    wrap('<div class="ib-audio"><audio controls preload="metadata" src="' + u + '"></audio></div>\n', '', '');
+                }
+            }
+
             // ---------- Preview tab ----------
             function renderPreview() {
                 var body = $b.val();
                 if (!/<[a-z][\s\S]*>/i.test(body)) body = body.split(/\n{2,}/).map(function (p) { return '<p>' + $('<div>').text(p).html().replace(/\n/g, '<br>') + '</p>'; }).join('');
-                body = body.replace(/(src|href)=(["'])\/\//gi, '$1=$2https://');
+                body = body.replace(/(src|href|poster)=(["'])\/\//gi, '$1=$2https://');
+                // YouTube can't play inside the preview box – show its thumbnail instead (opens YouTube in a new tab)
+                body = body.replace(/<iframe[^>]*src=["'][^"']*youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})[^"']*["'][^>]*>\s*<\/iframe>/gi, function (m, id) {
+                    return '<a class="yt" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" /><span>&#9654; YouTube video</span></a>';
+                });
                 document.getElementById('pvFrame').srcdoc =
                     '<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font-family:Georgia,serif;color:#1f1724;line-height:1.7;font-size:17px}' +
                     '.w{max-width:720px;margin:0 auto;padding:28px 22px}h1{font-family:Arial,sans-serif;color:#330B3F;font-size:30px;line-height:1.25}' +
                     'h2,h3,h4,h5{font-family:Arial,sans-serif;color:#330B3F}img{max-width:100%;height:auto;border-radius:8px}.lead{color:#6b5f72;font-size:19px}' +
                     'blockquote{border-left:4px solid #ffc107;margin:0;padding:4px 16px;color:#3e3445}.btn{display:inline-block;background:#ffc107;color:#330B3F;padding:10px 20px;border-radius:8px;font-weight:bold;text-decoration:none;font-family:Arial}' +
-                    '.by{font-family:Arial;font-size:13px;color:#6b5f72}</style></head><body><div class="w">' +
+                    '.by{font-family:Arial;font-size:13px;color:#6b5f72}' +
+                    '.ib-video{position:relative;margin:18px 0;border-radius:12px;overflow:hidden;background:#000}.ib-video video{display:block;width:100%;max-height:80vh}' +
+                    '.ib-video-vertical{max-width:360px;margin-left:auto;margin-right:auto}.ib-audio{margin:14px 0}.ib-audio audio{width:100%}' +
+                    '.yt{display:block;position:relative}.yt img{display:block;width:100%;border-radius:0;aspect-ratio:16/9;object-fit:cover}' +
+                    '.yt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ff0000;color:#fff;font:bold 15px Arial;padding:10px 18px;border-radius:12px}' +
+                    '</style></head><body><div class="w">' +
                     '<h1>' + $('<div>').text($t.val() || 'Article title').html() + '</h1>' +
                     '<div class="by">By ' + $('<div>').text($('#WriterTextBox').val() || '…').html() + '</div>' +
                     '<p class="lead">' + $('<div>').text($d.val()).html() + '</p>' + body + '</div></body></html>';

@@ -9,13 +9,26 @@ Imports System.Text.RegularExpressions
 Imports IndiaBobbles
 
 ' Admin › Drive – a small file explorer for the site's image folder.
-' Browse folders, upload images (validated), create / rename / delete folders and files.
+' Browse folders, upload images, MP4 videos and MP3 audio (validated), create / rename / delete folders and files.
 Public Class ViewDrive
     Inherits AdminPage
 
     Private Const MaxBytes As Integer = 5 * 1024 * 1024            ' 5 MB per image
+    Private Const MaxMediaBytes As Integer = 50 * 1024 * 1024      ' 50 MB per MP4 / MP3 (Web.config allows 60 MB per upload request for /admin)
     Private Shared ReadOnly AllowedExt As String() = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
+    Private Shared ReadOnly MediaExt As String() = {".mp4", ".mp3"}
     Private Shared ReadOnly ImageExt As String() = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".bmp", ".ico"}
+    Private Shared ReadOnly VideoExt As String() = {".mp4", ".m4v", ".webm"}
+    Private Shared ReadOnly AudioExt As String() = {".mp3", ".m4a", ".wav", ".ogg"}
+
+    ''' <summary>"image", "video", "audio" or "" – used by the page to choose a preview and the right "Use this …" action.</summary>
+    Private Shared Function MediaKind(ext As String) As String
+        ext = ext.ToLowerInvariant()
+        If ImageExt.Contains(ext) Then Return "image"
+        If VideoExt.Contains(ext) Then Return "video"
+        If AudioExt.Contains(ext) Then Return "audio"
+        Return ""
+    End Function
 
     Private RootPath As String       ' physical path of the drive root
     Private RootUrl As String        ' public URL of the drive root
@@ -37,6 +50,13 @@ Public Class ViewDrive
             FolderPath = ""
             If requested <> "" Then ShowMessage("That folder doesn't exist any more – showing the top folder.", True)
         End Try
+
+        ' Result of a background upload (see sendWithProgress in ViewDrive.aspx): show it once on the reload
+        If Not IsPostBack AndAlso Session("DriveUploadMsg") IsNot Nothing Then
+            ShowMessage(CStr(Session("DriveUploadMsg")), CBool(Session("DriveUploadErr")))
+            JustUploadedHidden.Value = CStr(Session("DriveUploadNames"))
+            Session.Remove("DriveUploadMsg") : Session.Remove("DriveUploadErr") : Session.Remove("DriveUploadNames")
+        End If
     End Sub
 
     Protected Sub Page_PreRender(sender As Object, e As EventArgs) Handles Me.PreRender
@@ -101,6 +121,7 @@ Public Class ViewDrive
                 .SizeText = NiceSize(f.Length),
                 .Modified = f.LastWriteTime,
                 .IsImage = ImageExt.Contains(f.Extension.ToLowerInvariant()),
+                .Kind = MediaKind(f.Extension),
                 .Ext = f.Extension.TrimStart("."c).ToUpperInvariant()}).ToList()
 
         FolderRepeater.DataSource = folders
@@ -143,11 +164,11 @@ Public Class ViewDrive
     End Function
 
     ' ------------------------------------------------------------------
-    '  Upload (images only)
+    '  Upload – images (5 MB) and MP4 / MP3 (50 MB)
     ' ------------------------------------------------------------------
     Protected Sub UploadButton_Click(sender As Object, e As EventArgs) Handles UploadButton.Click
         If Not UploadInput.HasFiles Then
-            ShowMessage("Choose one or more images to upload.", True)
+            ShowMessage("Choose one or more images, MP4 videos or MP3 files to upload.", True)
             Return
         End If
 
@@ -159,14 +180,25 @@ Public Class ViewDrive
             Dim original As String = Path.GetFileName(f.FileName)
             Dim ext As String = Path.GetExtension(original).ToLowerInvariant()
 
-            If Not AllowedExt.Contains(ext) Then
-                bad.Add(original & " – only JPG, PNG, GIF or WebP images are allowed") : Continue For
-            End If
-            If f.ContentLength > MaxBytes Then
-                bad.Add(original & " – larger than 5 MB") : Continue For
-            End If
-            If Not f.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) OrElse Not LooksLikeImage(f.InputStream, ext) Then
-                bad.Add(original & " – not a real image file") : Continue For
+            If MediaExt.Contains(ext) Then
+                ' ---- MP4 video / MP3 audio ----
+                If f.ContentLength > MaxMediaBytes Then
+                    bad.Add(original & " – larger than 50 MB") : Continue For
+                End If
+                If Not LooksLikeMedia(f.InputStream, ext) Then
+                    bad.Add(original & " – not a real " & If(ext = ".mp4", "MP4 video", "MP3 audio") & " file") : Continue For
+                End If
+            Else
+                ' ---- Images ----
+                If Not AllowedExt.Contains(ext) Then
+                    bad.Add(original & " – only JPG, PNG, GIF, WebP, MP4 or MP3 files are allowed") : Continue For
+                End If
+                If f.ContentLength > MaxBytes Then
+                    bad.Add(original & " – larger than 5 MB (images)") : Continue For
+                End If
+                If Not f.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) OrElse Not LooksLikeImage(f.InputStream, ext) Then
+                    bad.Add(original & " – not a real image file") : Continue For
+                End If
             End If
 
             Dim name As String = UniqueName(dir, SafeFileName(Path.GetFileNameWithoutExtension(original)), If(ext = ".jpeg", ".jpg", ext))
@@ -175,10 +207,17 @@ Public Class ViewDrive
         Next
 
         Dim msg As String = ""
-        If ok.Count > 0 Then msg = ok.Count & " image" & If(ok.Count = 1, "", "s") & " uploaded."
+        If ok.Count > 0 Then msg = ok.Count & " file" & If(ok.Count = 1, "", "s") & " uploaded."
         If bad.Count > 0 Then msg &= If(msg = "", "", " ") & "Skipped: " & String.Join("; ", bad) & "."
         ShowMessage(msg, ok.Count = 0)
         If ok.Count > 0 Then JustUploadedHidden.Value = String.Join("|", ok)
+
+        ' Background upload with a progress bar: the page reloads afterwards, so keep the result for that load
+        If Request.Form("ibAjax") = "1" Then
+            Session("DriveUploadMsg") = msg
+            Session("DriveUploadErr") = (ok.Count = 0)
+            Session("DriveUploadNames") = String.Join("|", ok)
+        End If
     End Sub
 
     ''' <summary>Checks the file's first bytes, so a renamed .exe or script can't pose as an image.</summary>
@@ -201,11 +240,30 @@ Public Class ViewDrive
         Return False
     End Function
 
+    ''' <summary>
+    ''' MP4: bytes 4–7 are "ftyp". MP3: starts with an "ID3" tag or an MPEG audio frame (0xFF 0xEx / 0xFF 0xFx).
+    ''' Stops a renamed .exe or script from being stored as a video.
+    ''' </summary>
+    Private Shared Function LooksLikeMedia(s As Stream, ext As String) As Boolean
+        Dim head(11) As Byte
+        Dim n As Integer = s.Read(head, 0, 12)
+        s.Position = 0
+        If n < 4 Then Return False
+        Select Case ext
+            Case ".mp4"
+                Return n >= 8 AndAlso head(4) = &H66 AndAlso head(5) = &H74 AndAlso head(6) = &H79 AndAlso head(7) = &H70
+            Case ".mp3"
+                Return (head(0) = &H49 AndAlso head(1) = &H44 AndAlso head(2) = &H33) OrElse
+                       (head(0) = &HFF AndAlso (head(1) And &HE0) = &HE0)
+        End Select
+        Return False
+    End Function
+
     ''' <summary>"My Photo (1)!" → "My-Photo-1"</summary>
     Private Shared Function SafeFileName(s As String) As String
         Dim t As String = Regex.Replace(If(s, "").Trim(), "[^A-Za-z0-9_-]+", "-").Trim("-"c)
         If t.Length > 80 Then t = t.Substring(0, 80).Trim("-"c)
-        Return If(t = "", "image-" & DateTime.Now.ToString("yyyyMMdd-HHmmss"), t)
+        Return If(t = "", "file-" & DateTime.Now.ToString("yyyyMMdd-HHmmss"), t)
     End Function
 
     Private Shared Function UniqueName(dir As String, baseName As String, ext As String) As String
