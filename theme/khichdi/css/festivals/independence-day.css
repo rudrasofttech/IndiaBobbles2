@@ -1,0 +1,95 @@
+/* =====================================================================
+   INDEPENDENCE DAY – celebration only (no coupon, no gift wording)
+   Put in /theme/khichdi/css/festivals/independence-day.css
+   ===================================================================== */
+.fest-independence-day {
+    --fx-ink: #0b2a5b;
+    --fx-accent: #ff9933;
+    --fx-cream: #fff7ec;
+    --fx-line: #ffc58a;
+    --fx-bar-bg: #ffffff;
+    --fx-bar-text: #0b2a5b;
+    --fx-bar-muted: #0b2a5b;
+    --fx-hero-bg: linear-gradient(160deg, #ff9933 0%, #ffb766 22%, #ffffff 46%, #ffffff 54%, #9fd49a 78%, #138808 100%);
+    --fx-gift-bg: linear-gradient(120deg, #fff1e0, #e8f6e6);
+    /* tri-colour dots along the top of cards */
+    --fx-edge: radial-gradient(circle at 5px 5px, #ff9933 3.5px, transparent 4px) 0 0 / 30px 10px repeat-x,
+               radial-gradient(circle at 5px 5px, #0b2a5b 2.5px, transparent 3px) 10px 0 / 30px 10px repeat-x,
+               radial-gradient(circle at 5px 5px, #138808 3.5px, transparent 4px) 20px 0 / 30px 10px repeat-x;
+    --fx-edge-h: 10px;
+    --fx-decor-h: 9px;
+}
+
+/* Thin tri-colour strip under the header */
+.fest-independence-day .fx-decor { background: linear-gradient(#ff9933 0 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+
+/* Bar: white with saffron and green edges */
+.fest-independence-day .fx-bar { border-top: 4px solid #ff9933; border-bottom: 4px solid #138808; }
+.fest-independence-day .fx-bar .fx-copy { border-color: rgba(11,42,91,.4); }
+
+/* Hero: light background, so switch text to navy */
+.fest-independence-day .ib-home .hero.fx-hero,
+.fest-independence-day .ib-home .hero.fx-hero p { color: #0b2a5b; }
+.fest-independence-day .ib-home .fx-hero h1.fx-seo { color: #b35c00; }
+.fest-independence-day .ib-home .fx-hero .fx-title em { color: #138808; }
+
+/* Faint wheel (24 spokes) in the background, top right */
+.fest-independence-day .fx-hero .fx-l2 {
+    inset: auto;
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    opacity: .12;
+    border: 10px solid #0b2a5b;
+    background: repeating-conic-gradient(#0b2a5b 0 2deg, transparent 2deg 15deg);
+}
+
+/* Row of tri-colour kites (simple diamonds) */
+.fest-independence-day .fx-hero .fx-d {
+    width: 26px;
+    height: 26px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #ff9933 0 33%, #fff 33% 66%, #138808 66%);
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    animation: fx-id-float 3s ease-in-out infinite;
+}
+
+    .fest-independence-day .fx-hero .fx-d:nth-child(2n) { animation-delay: .6s; }
+    .fest-independence-day .fx-hero .fx-d:nth-child(3n) { animation-delay: 1.2s; }
+
+@keyframes fx-id-float {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(-6px); }
+}
+
+@media (max-width: 991.98px) {
+    .fest-independence-day .fx-hero .fx-l2 { right: -220px; top: -220px; }
+}
+
+/* ---------- Page colours + frame ---------- */
+.fest-independence-day {
+    --fx-head: #0b2a5b;                 /* Ashoka-chakra navy */
+    --fx-head-line: linear-gradient(90deg, #ff9933 0 33%, #ffffff 33% 66%, #138808 66%);
+    --fx-orn: "\1F1EE\1F1F3";           /* flag */
+    --fx-link: #0b2a5b;
+    --fx-link-hover: #138808;
+    --fx-link-line: #ff9933;
+    --fx-banner: linear-gradient(120deg, #0b2a5b, #173f80);
+    --fx-banner-head: #fff;
+    --fx-card-line: #ffd2a6;
+    --fx-glow: 0 10px 26px rgba(19,136,8,.20);
+    /* frame: saffron top, white sides, green bottom */
+    --fx-frame: linear-gradient(#ff9933 0 30%, #ffffff 30% 70%, #138808 70%);
+    --fx-frame-w: 6px;
+    --fx-select: #ffd2a6;
+}
+
+/* the tri-colour bar needs an outline to show on white */
+.fest-independence-day .ib-home .sec h2::after,
+.fest-independence-day .ib-post h1::after,
+.fest-independence-day .ib-pdp h1::after { box-shadow: 0 0 0 1px #e3e3e3; }
+
+/* Fireworks colours: a tricolour anar, if you turn "fireworks" on */
+.fest-independence-day { --fx-fire: #ff9933, #ffb366, #ffffff, #ffffff, #4caf50, #138808; }

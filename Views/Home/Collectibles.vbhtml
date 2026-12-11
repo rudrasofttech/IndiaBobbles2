@@ -4,7 +4,7 @@
     ViewData("Title") = "Collectibles"
 End Code
 
-<div class="container pt-2 fullbody">
+<div class="ib-coll container pt-2 fullbody">  @* FESTIVAL: ib-coll lets festival colours reach this page *@
     <div class="row">
         <h1 class="text-center"><img src="//www.indiabobbles.com/drive/theme/khichdi/img/Cult-India-collectibles-Log.png" alt="Cult India Collectibles"></h1>
         @If Model IsNot Nothing Then

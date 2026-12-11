@@ -175,7 +175,7 @@ End Section
                     <!-- Gift / someone else -->
                     <div class="toggle mt-3">
                         <input type="checkbox" id="ibGift" class="form-check-input" @(If(giftDiffers, "checked", "")) />
-                        <label for="ibGift"><b>🎁 Sending to someone else?</b> Add the recipient's name and phone for the courier.</label>
+                        <label for="ibGift"><b>@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.Icon & " " & IndiaBobbles.Festival.GiftLabel, "🎁 Sending to someone else?"))</b> Add the recipient's name and phone for the courier.</label>  @* FESTIVAL: label *@
                     </div>
                     <div id="ibRecipient" class="row g-3 mt-1 d-none">
                         <div class="col-md-6">
