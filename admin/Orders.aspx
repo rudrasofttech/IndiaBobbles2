@@ -36,6 +36,7 @@
             <h1>Orders</h1>
             <p>Track payments, shipping and follow up on unfinished checkouts.</p>
         </div>
+        <div><a href="createorder.aspx" class="btn btn-ib btn-sm"><i class="fa fa-plus"></i> New order</a></div>
     </div>
 
     <asp:UpdatePanel ID="UpdatePanel1" runat="server">
