@@ -26,7 +26,7 @@ FROM     CategoryTag AS CT INNER JOIN
     <div class="adm-stats">
         <button type="button" class="stat" data-filter-stock="all"><span class="n" id="stTotal">–</span><span class="l">Total products</span></button>
         <button type="button" class="stat ok" data-filter-stock="in"><span class="n" id="stIn">–</span><span class="l">In stock</span></button>
-        <button type="button" class="stat warn" data-filter-stock="out"><span class="n" id="stOut">–</span><span class="l">Out of stock</span></button>
+        <button type="button" class="stat warn" data-filter-stock="out"><span class="n" id="stOut">–</span><span class="l">Out of stock / Pre-order</span></button>
         <button type="button" class="stat sale" data-filter-stock="sale"><span class="n" id="stSale">–</span><span class="l">On sale</span></button>
     </div>
 
@@ -39,7 +39,7 @@ FROM     CategoryTag AS CT INNER JOIN
         <select id="fStock" class="form-select" aria-label="Stock filter">
             <option value="all">All stock</option>
             <option value="in">In stock</option>
-            <option value="out">Out of stock</option>
+            <option value="out">Out of stock / Pre-order</option>
             <option value="sale">On sale</option>
         </select>
         <select id="fStatus" class="form-select" aria-label="Status filter">
@@ -86,12 +86,12 @@ FROM     CategoryTag AS CT INNER JOIN
                 <asp:TemplateField HeaderText="Stock" SortExpression="OutofStock">
                     <ItemTemplate>
                         <%# If(Convert.ToBoolean(Eval("OutofStock")),
-                               "<span class=""badge-ib oos"">Out of stock</span>",
+                               "<span class=""badge-ib oos"">Pre-order</span>",
                                "<span class=""badge-ib ins"">In stock</span>") %>
                         <asp:LinkButton runat="server" CssClass="toggle" CommandName="ToggleStock" CommandArgument='<%# Eval("ID") %>'
                             ToolTip="Switch stock status"
                             OnClientClick="return confirm('Change stock status for this product?');"
-                            Text='<%# If(Convert.ToBoolean(Eval("OutofStock")), "Mark in stock", "Mark out of stock") %>' />
+                            Text='<%# If(Convert.ToBoolean(Eval("OutofStock")), "Mark in stock", "Mark pre-order") %>' />
                     </ItemTemplate>
                 </asp:TemplateField>
 

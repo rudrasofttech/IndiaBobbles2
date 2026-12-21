@@ -251,7 +251,7 @@
             products.forEach(function (p) {
                 var o = document.createElement('option');
                 o.value = p.id;
-                o.textContent = p.name + ' – ₹' + inr.format(p.price) + (p.out ? ' (out of stock)' : '');
+                o.textContent = p.name + ' – ₹' + inr.format(p.price) + (p.out ? ' (pre-order)' : '');
                 sel.appendChild(o);
             });
 
