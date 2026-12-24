@@ -279,7 +279,7 @@
 }
 
 :is(.ib-home, .ib-list) .is-oos .ib-img img {
-    filter: grayscale(.6);
+    filter: grayscale(.15);
 }
 
 :is(.ib-home, .ib-list) .ib-body {
@@ -1053,10 +1053,41 @@
 }
 
 .ib-pdp .badge-oos {
-    background: #6c757d;
-    color: #fff;
+    background: var(--ib-y);
+    color: var(--ib-p);
     top: 48px;
 }
+
+/* Pre-order box (product marked "Out of stock / Pre-order" in admin) */
+.ib-pdp .ib-preorder {
+    border: 2px dashed var(--ib-p);
+    border-radius: var(--ib-r-sm);
+    padding: 14px 16px;
+    background: #faf6fc;
+}
+
+    .ib-pdp .ib-preorder .po-head {
+        font-weight: 800;
+        color: var(--ib-p);
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+    }
+
+    .ib-pdp .ib-preorder .po-wa {
+        background: var(--ib-wa);
+        color: #fff;
+    }
+
+        .ib-pdp .ib-preorder .po-wa:hover {
+            filter: brightness(.92);
+            color: #fff;
+        }
+
+    .ib-pdp .ib-preorder .po-note {
+        font-size: .78rem;
+        color: var(--ib-mut);
+        margin-top: 8px;
+    }
 
 .ib-pdp .zoom-hint {
     position: absolute;
@@ -5692,3 +5723,14 @@
             font-size: 16px;
         }
 }
+/* Pre-order button on product cards */
+:is(.ib-home, .ib-list) .ib-btn-po {
+    background: var(--ib-y);
+    color: var(--ib-p);
+    font-weight: 700;
+}
+
+    :is(.ib-home, .ib-list) .ib-btn-po:hover {
+        background: var(--ib-p);
+        color: var(--ib-y);
+    }

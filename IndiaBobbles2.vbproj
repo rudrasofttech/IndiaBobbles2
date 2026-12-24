@@ -350,6 +350,13 @@
       <DependentUpon>ManageMember.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="admin\CreateOrder.aspx.designer.vb">
+      <DependentUpon>CreateOrder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="admin\CreateOrder.aspx.vb">
+      <DependentUpon>CreateOrder.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="admin\ManageOrder.aspx.designer.vb">
       <DependentUpon>ManageOrder.aspx</DependentUpon>
     </Compile>
@@ -577,6 +584,7 @@
     <Content Include="admin\ManageArticle.aspx" />
     <Content Include="admin\ManageCoupons.aspx" />
     <Content Include="admin\ManageMember.aspx" />
+    <Content Include="admin\CreateOrder.aspx" />
     <Content Include="admin\ManageOrder.aspx" />
     <Content Include="admin\ManageProduct.aspx" />
     <Content Include="admin\ManageSitemap.aspx" />

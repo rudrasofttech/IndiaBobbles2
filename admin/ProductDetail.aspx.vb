@@ -57,7 +57,7 @@ Public Class ProductDetail
         Dim stName As String = If(p.Status = 0, "Active", If(p.Status = 1, "Inactive", "Deleted"))
         BadgesLiteral.Text =
             "<span class=""badge-ib st-" & stName.ToLower() & """>" & stName & "</span> " &
-            If(p.OutofStock, "<span class=""badge-ib oos"">Out of stock</span>", "<span class=""badge-ib ins"">In stock</span>")
+            If(p.OutofStock, "<span class=""badge-ib oos"">Out of stock / Pre-order</span>", "<span class=""badge-ib ins"">In stock</span>")
 
         ' Price
         Dim html As String = "<b>₹" & p.SalePrice.ToString("#,##0.##", INR) & "</b>"
@@ -73,7 +73,7 @@ Public Class ProductDetail
         ViewLink.NavigateUrl = "~/product/" & p.ID & "/" & IndiaBobbles.Utility.Slugify(p.Name)
 
         ' Quick actions
-        StockButton.Text = If(p.OutofStock, "<i class=""fa fa-check""></i> Mark in stock", "<i class=""fa fa-ban""></i> Mark out of stock")
+        StockButton.Text = If(p.OutofStock, "<i class=""fa fa-check""></i> Mark in stock", "<i class=""fa fa-ban""></i> Mark out of stock / pre-order")
         StatusButton.Text = If(p.Status = 0, "<i class=""fa fa-eye-slash""></i> Hide from website", "<i class=""fa fa-eye""></i> Make active")
     End Sub
 
@@ -143,7 +143,7 @@ Public Class ProductDetail
         If p Is Nothing Then Return
         p.OutofStock = Not p.OutofStock
         Touch(p)
-        Flash(If(p.OutofStock, "Marked out of stock.", "Marked in stock."))
+        Flash(If(p.OutofStock, "Marked out of stock. Customers can now pre-order it.", "Marked in stock."))
         BindAll()
     End Sub
 

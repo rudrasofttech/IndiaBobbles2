@@ -186,8 +186,8 @@
                     </asp:DropDownList>
 
                     <div class="switches">
-                        <asp:CheckBox ID="OutofStockCheckBox" CssClass="ib-switch" Text="Out of stock" TextAlign="Right" runat="server" />
-                        <div class="hint">Customers see "Out of stock" and can ask to be notified.</div>
+                        <asp:CheckBox ID="OutofStockCheckBox" CssClass="ib-switch" Text="Out of stock / Pre-order" TextAlign="Right" runat="server" />
+                        <div class="hint">Customers see "Available soon" instead of Add to Cart, and can pre-order with their name, mobile and email. You get an email for each request.</div>
                         <asp:CheckBox ID="FragileCheckBox" CssClass="ib-switch" Text="Fragile" TextAlign="Right" runat="server" />
                         <asp:CheckBox ID="HandmadeCheckBox" CssClass="ib-switch" Text="Handmade / hand-painted" TextAlign="Right" runat="server" />
                     </div>

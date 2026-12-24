@@ -145,7 +145,7 @@ End Section
                                         @<span class="ib-off">@offPct% OFF</span>
                                     End If
                                     @If item.OutofStock Then
-                                        @<span class="ib-oos">Out of stock</span>
+                                        @<span class="ib-oos">Available soon</span>
                                     End If
                                 </a>
                                 <div class="ib-body">
@@ -165,7 +165,7 @@ End Section
                                                 <button class="ib-btn ib-btn-p">Add to Cart</button>
                                             </form>
                                         Else
-                                            @<a class="ib-btn ib-btn-g" href="@productUrl"><i class="fa fa-bell" aria-hidden="true"></i> Notify me</a>
+                                            @<a class="ib-btn ib-btn-po" href="@(productUrl)#preorder" title="Available soon. Pre-order to get first priority"><i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order</a>
                                         End If
                                     </div>
                                 </div>
