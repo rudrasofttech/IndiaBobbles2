@@ -176,10 +176,11 @@ End Section
             @* After the first 5 posts, show a shop card *@
             If i = 5 Then
                 @<div class="col ib-promo">
-                    <a class="promo" href="~/tag/collectibles">
-                        <span class="e">🎭</span>
-                        <h3>Meet the characters</h3>
-                        <p>Love the comics? Bring Daku Sambhar Singh, Chhote Bachchan and friends home, hand-painted and shipped free.</p>
+                    @* FESTIVAL: festival card while one is running *@
+                    <a class="promo @(If(IndiaBobbles.Festival.IsOn, "fx-promo", ""))" href="~/tag/collectibles">
+                        <span class="e">@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.Icon, "🎭"))</span>
+                        <h3>@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.PromoTitle, "Meet the characters"))</h3>
+                        <p>@(If(IndiaBobbles.Festival.Gifting, "Love the comics? " & IndiaBobbles.Festival.PromoText, "Love the comics? Bring Daku Sambhar Singh, Chhote Bachchan and friends home, hand-painted and shipped free."))</p>
                         <span class="btn">Shop bobbleheads <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
                     </a>
                 </div>

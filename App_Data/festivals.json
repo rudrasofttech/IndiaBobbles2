@@ -1,0 +1,118 @@
+{
+  "enabled": true,
+  "themes": [
+    {
+      "key": "diwali",
+      "name": "Diwali",
+      "active": true,
+      "start": "2026-10-29",
+      "end": "2026-11-13",
+      "coupon": "DIWALI2026",
+      "icon": "🪔",
+      "cssVersion": "3",
+      "fireworks": "both",
+
+      "heroTitle": "Iss Diwali, gift a little <em>desi magic.</em>",
+      "heroText": "Bollywood legends, national icons and our cheeky Nazarbattu, each one hand-painted by master artists. Free shipping across India.",
+      "heroButton": "Shop Diwali Gifts",
+      "giftTitle": "Mithai gets eaten.<br />Bobbleheads stay.",
+      "giftText": "A gift they'll keep on the desk long after the diyas are packed away. Hand-painted, gift-ready, delivered free across India.",
+
+      "days": [
+        {
+          "date": "2026-11-06",
+          "key": "dhanteras",
+          "name": "Dhanteras",
+          "icon": "🪙",
+          "bar": "Shubh Dhanteras! Bring home something new: <b>{off}</b> every hand-painted bobblehead",
+          "barShort": "<b>Dhanteras: {off}</b>",
+          "heroTitle": "Shubh Dhanteras! Bring home <em>something new.</em>",
+          "heroText": "Dhanteras is the day to welcome something new into the home. Make it a hand-painted bobblehead. Free shipping across India.",
+          "photoTag": "🪙 Dhanteras pick"
+        },
+        {
+          "date": "2026-11-07",
+          "key": "choti-diwali",
+          "name": "Choti Diwali",
+          "icon": "🪔",
+          "bar": "Happy Choti Diwali! <b>{off}</b> every hand-painted bobblehead",
+          "barShort": "<b>Choti Diwali: {off}</b>",
+          "heroTitle": "Happy Choti Diwali! <em>The lights are coming.</em>",
+          "heroText": "One more day to Diwali. Still looking for a gift? Every piece is hand-painted by our artists and shipped free.",
+          "photoTag": "🪔 Choti Diwali pick"
+        },
+        {
+          "date": "2026-11-08",
+          "key": "diwali",
+          "name": "Diwali",
+          "icon": "🪔",
+          "bar": "Shubh Deepavali! Happy Diwali from India Bobbles. <b>{off}</b> every bobblehead",
+          "barShort": "<b>Happy Diwali: {off}</b>",
+          "heroTitle": "Shubh Deepavali! <em>Happy Diwali</em> from India Bobbles.",
+          "heroText": "May your home be full of light, sweets and laughter. Thank you for celebrating with us.",
+          "photoTag": "🪔 Happy Diwali"
+        },
+        {
+          "date": "2026-11-09",
+          "key": "govardhan-puja",
+          "name": "Govardhan Puja",
+          "icon": "🙏",
+          "bar": "Govardhan Puja ki shubhkamnayein! <b>{off}</b> every hand-painted bobblehead",
+          "barShort": "<b>Govardhan: {off}</b>",
+          "heroTitle": "Govardhan Puja ki <em>shubhkamnayein.</em>",
+          "heroText": "The festive days continue. Hand-painted bobbleheads, shipped free across India.",
+          "photoTag": "🙏 Festive pick"
+        },
+        {
+          "date": "2026-11-10",
+          "key": "bhai-dooj",
+          "name": "Bhai Dooj",
+          "icon": "🎁",
+          "bar": "Happy Bhai Dooj! Gift your sibling a bobblehead: <b>{off}</b>",
+          "barShort": "<b>Bhai Dooj: {off}</b>",
+          "heroTitle": "Happy Bhai Dooj! A gift for your <em>favourite sibling.</em>",
+          "heroText": "Tilak, mithai and a hand-painted bobblehead. Shipped free across India.",
+          "heroButton": "Shop Bhai Dooj Gifts",
+          "fireworks": "sparkler",
+          "giftTitle": "Tilak, mithai and<br />a bobblehead.",
+          "giftText": "A gift your sibling will keep on their desk all year. Hand-painted, gift-ready, delivered free.",
+          "photoTag": "🎁 Bhai Dooj gift",
+          "giftLabel": "Sending a Bhai Dooj gift?"
+        }
+      ]
+    },
+
+    {
+      "key": "holi",
+      "name": "Holi",
+      "active": false,
+      "start": "2027-03-15",
+      "end": "2027-03-23",
+      "coupon": "HOLI2027",
+      "icon": "🎨",
+      "cssVersion": "2",
+
+      "heroTitle": "Bura na mano, <em>Holi hai!</em>",
+      "heroText": "Splash some colour on someone's desk. Hand-painted bobbleheads, shipped free across India.",
+      "heroButton": "Shop Holi Gifts",
+      "giftTitle": "Colours wash off.<br />Bobbleheads stay.",
+      "giftText": "A gift that keeps the Holi mood going all year. Hand-painted, gift-ready, delivered free."
+    },
+
+    {
+      "key": "independence-day",
+      "name": "Independence Day",
+      "active": true,
+      "start": "2027-08-14",
+      "end": "2027-08-16",
+      "icon": "🇮🇳",
+      "gifting": false,
+      "showGifts": false,
+      "cssVersion": "2",
+
+      "barNoOffer": "Happy Independence Day! Jai Hind",
+      "heroTitle": "Happy Independence Day, <em>India!</em>",
+      "heroText": "Celebrating the land of our heroes. Every India Bobbles piece is hand-painted by artists right here in India."
+    }
+  ]
+}

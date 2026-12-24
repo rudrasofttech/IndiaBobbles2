@@ -14,9 +14,14 @@
     <link href="~/theme/khichdi/css/indiabobbles.css" rel="stylesheet" />
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
     
+    @* FESTIVAL – festival styles, only loaded while a festival is running (see App_Data/festivals.json) *@
+    @If IndiaBobbles.Festival.IsOn Then
+        @<link href="~/theme/khichdi/css/festival.css?v=1" rel="stylesheet" />
+        @<link href="@Url.Content(IndiaBobbles.Festival.CssUrl)" rel="stylesheet" />
+    End If
     @RenderSection("head", required:=False)
 </head>
-<body>
+<body class="@IndiaBobbles.Festival.BodyClass">  @* FESTIVAL: body class *@
     @Code
         Dim om = New IndiaBobbles.OrderManager()
         Dim o As IndiaBobbles.Order = om.GetCart()
@@ -37,6 +42,8 @@
             <span class="d-none d-md-inline">&nbsp;·&nbsp;<i class="fa fa-paint-brush" aria-hidden="true"></i>Every piece hand-painted by artists</span>
             &nbsp;·&nbsp;<a href="https://indiabobbles.tawk.help" target="_blank" rel="noopener">Need help?</a>
         </div>*@
+
+    @Html.Partial("~/Views/Shared/Festival/_Bar.vbhtml") @* FESTIVAL *@
 
     <!-- Main header -->
     <header class="ib-header sticky-top">
@@ -86,6 +93,7 @@
             </div>
         </nav>
     </header>
+    @Html.Partial("~/Views/Shared/Festival/_Decor.vbhtml") @* FESTIVAL *@
     @If o.OrderItems.Count > 0 AndAlso Not Request.Path.ToLower().StartsWith("/cart") AndAlso (String.IsNullOrEmpty(o.Name) OrElse String.IsNullOrEmpty(o.Email) OrElse String.IsNullOrEmpty(o.Phone)) Then
         @<div class="alert alert-primary rounded-0 text-center" role="alert">
             Your order is missing Name, Email and Phone. <button type="button" id="addcontactorderanchor" data-bs-toggle="modal" data-bs-target="#orderContactModal" class="btn btn-link">Add Now</button>
@@ -231,6 +239,7 @@
     @Scripts.Render("~/bundles/jquery")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
     @RenderSection("scripts", required:=False)
+    @Html.Partial("~/Views/Shared/Festival/_Fireworks.vbhtml") @* FESTIVAL: one-time fireworks *@
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();

@@ -74,7 +74,7 @@ End Section
             </div>
 
             <!-- Product grid -->
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mb-5" id="ibGrid">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mb-5 @(If(IndiaBobbles.Festival.IsOn, "fx-cards", ""))" id="ibGrid">  @* FESTIVAL: fx-cards *@
                 @For i As Integer = 0 To products.Count - 1
                     Dim item = products(i)
                     Dim url As String = urlHelper.Content("~/product/" & item.ID & "/" & IndiaBobbles.Utility.Slugify(item.Name))
@@ -107,6 +107,7 @@ End Section
                                         @<s>₹@(item.MRP.ToString("#,##0.##", inr))</s>
                                     End If
                                 </div>
+                                @Html.Partial("~/Views/Shared/Festival/_Price.vbhtml", If(item.OutofStock, 0D, showPrice)) @* FESTIVAL *@
                                 <div class="ib-ship"><i class="fa fa-check" aria-hidden="true"></i> Free shipping</div>
 
                                 <div class="ib-actions">
@@ -126,4 +127,4 @@ End Section
             </div>
         </div>
     End If
-</div>
+</div>

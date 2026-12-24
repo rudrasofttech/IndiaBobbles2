@@ -234,7 +234,10 @@ End Section
         <div class="col-md-6">
             @If photos.Count > 0 Then
                 @<div>
-                    <div class="main-img" id="ibMainWrap" title="Click to enlarge">
+                    <div class="main-img @(If(IndiaBobbles.Festival.IsOn, "fx-photo", ""))" id="ibMainWrap" title="Click to enlarge">  @* FESTIVAL: fx-photo *@
+                        @If IndiaBobbles.Festival.IsOn Then
+                            @<span class="fx-tag">@(IndiaBobbles.Festival.PhotoTag)</span>
+                        End If
                         @If Model.Handmade Then
                             @<span class="img-badge badge-hp"><i class="fa fa-paint-brush" aria-hidden="true"></i> Hand-painted</span>
                         End If
@@ -286,6 +289,11 @@ End Section
                     @<div class="lowest"><i class="fa fa-tag" aria-hidden="true"></i> Get it for <b>₹@(bestOnePrice.ToString("#,##0", inr))</b> with @bestOne.Code</div>
                 End If*@
             <div class="tax mb-3">Inclusive of all taxes · Free shipping across India</div>
+            @Html.Partial("~/Views/Shared/Festival/_Pdp.vbhtml", If(Model.OutofStock, 0D, Model.SalePrice)) @* FESTIVAL *@
+            @* FESTIVAL: greeting line when there is no festival price *@
+            @If IndiaBobbles.Festival.IsOn AndAlso Not IndiaBobbles.Festival.PriceAfter(Model.SalePrice).HasValue Then
+                @<div class="fx-note"><span aria-hidden="true">@(IndiaBobbles.Festival.Icon)</span> @(IndiaBobbles.Festival.ProductNote)</div>
+            End If
 
             <!-- Offers -->
             @If offerCount > 0 Then
@@ -304,7 +312,7 @@ End Section
                         End If
                         If o.MinAmount > 0 AndAlso cartValue < o.MinAmount Then note = "On orders of ₹" & o.MinAmount.ToString("#,##0", inr) & " or more"
                         If o.ValidTo.HasValue Then note &= " · till " & o.ValidTo.Value.ToString("d MMM", inr)
-                        @<div class="of">
+                        @<div class="of @(If(IndiaBobbles.Festival.IsFestivalCode(o.Code), "fx-of", ""))">  @* FESTIVAL: fx-of *@
                             <span class="cd">@o.Code</span>
                             <div class="tx"><b>@o.Label()</b> @pitchText<small>@note</small></div>
                         </div>
@@ -472,11 +480,20 @@ End Section
 </div>
 
 <!-- Mobile sticky Add to Cart (price + coupon count) -->
+@Code
+    ' FESTIVAL: festival price for the phone bar (Nothing when no festival offer is running)
+    Dim festPrice As Decimal? = Nothing
+    If Not Model.OutofStock Then festPrice = IndiaBobbles.Festival.PriceAfter(Model.SalePrice)
+    Dim festIcon As String = IndiaBobbles.Festival.Icon
+    Dim festName As String = IndiaBobbles.Festival.Name
+End Code
 <div class="ib-mbar">
     <div class="pb">
         <span class="price">₹@(salePrice)</span>
-        @If offerCount > 0 Then
-            @<a href="#ibOffers" class="mcoup js-offers"><i class="fa fa-ticket" aria-hidden="true"></i><u>Up to ₹@(maxSave.ToString("#,##0", inr)) off via @offerCount coupon @(If(offerCount = 1, "code", "codes"))</u></a>
+        @If festPrice.HasValue Then
+            @<a href="#ibOffers" class="mcoup js-offers">@(festIcon) <u>₹@(festPrice.Value.ToString("#,##0", inr)) with @(festName) code</u></a>
+        ElseIf offerCount > 0 Then
+            @<a href="#ibOffers" class="mcoup js-offers"><i class="fa fa-ticket" aria-hidden="true"></i><u>Up to ₹@(maxSave.ToString("#,##0", inr)) off via @(offerCount) coupon @(If(offerCount = 1, "code", "codes"))</u></a>
         End If
     </div>
     @If Not Model.OutofStock Then

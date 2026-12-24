@@ -166,7 +166,7 @@ End Section
                         End If
                     ElseIf showOffer Then
                         @<div class="offer">
-                            <div class="tkt">
+                            <div class="tkt @(If(IndiaBobbles.Festival.IsFestivalCode(best.Code), "fx-tkt", ""))">  @* FESTIVAL: fx-tkt *@
                                 <div class="l">
                                     <span class="v">@best.Label().ToUpperInvariant()</span>
                                     <span class="c">@best.Code</span>
