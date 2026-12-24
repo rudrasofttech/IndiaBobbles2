@@ -903,6 +903,7 @@
     <Content Include="sitedata\CustomPage\cpagexml-8.txt" />
     <Content Include="sitedata\CustomPage\cpagexml-9.txt" />
     <Content Include="theme\khichdi\css\festival.css" />
+    <Content Include="theme\khichdi\css\festivals\christmas.css" />
     <Content Include="theme\khichdi\css\festivals\diwali.css" />
     <Content Include="theme\khichdi\css\festivals\holi.css" />
     <Content Include="theme\khichdi\css\festivals\independence-day.css" />
