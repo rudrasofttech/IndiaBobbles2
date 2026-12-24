@@ -83,6 +83,56 @@
     },
 
     {
+      "key": "christmas",
+      "name": "Christmas",
+      "active": true,
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "coupon": "XMAS2026",
+      "icon": "🎄",
+      "cssVersion": "1",
+
+      "bar": "Happy holidays! <b>{off}</b> every hand-painted bobblehead",
+      "barShort": "<b>Holidays: {off}</b>",
+      "barNoOffer": "Happy holidays from India Bobbles!",
+      "heroTitle": "Happy holidays, <em>Bobble style.</em>",
+      "heroText": "The festive season isn't over yet. Treat someone, or yourself, to a hand-painted Indian icon. Free shipping across India.",
+      "heroButton": "Shop Festive Gifts",
+      "giftTitle": "Cake gets eaten.<br />Bobbleheads stay.",
+      "giftText": "A gift they'll keep on the desk long after the tree is packed away. Hand-painted and delivered free across India.",
+      "photoTag": "🎄 Festive pick",
+      "productNote": "Happy holidays! Hand-painted and shipped free across India.",
+
+      "days": [
+        {
+          "date": "2026-12-24",
+          "key": "christmas-eve",
+          "name": "Christmas Eve",
+          "icon": "🎅",
+          "bar": "It's Christmas Eve! <b>{off}</b> every hand-painted bobblehead",
+          "barShort": "<b>Christmas Eve: {off}</b>",
+          "barNoOffer": "It's Christmas Eve! Season's greetings from India Bobbles",
+          "heroTitle": "It's Christmas Eve! <em>Santa's on his way.</em>",
+          "heroText": "Bollywood legends, national icons and our cheeky Nazarbattu, each one hand-painted by master artists. Free shipping across India.",
+          "productNote": "Season's greetings! Hand-painted and shipped free across India."
+        },
+        {
+          "date": "2026-12-25",
+          "key": "christmas-day",
+          "name": "Christmas",
+          "icon": "🎄",
+          "bar": "Merry Christmas from India Bobbles! <b>{off}</b> every bobblehead",
+          "barShort": "<b>Merry Christmas: {off}</b>",
+          "barNoOffer": "Merry Christmas from India Bobbles!",
+          "heroTitle": "Merry Christmas <em>from India Bobbles!</em>",
+          "heroText": "May your day be full of cake, carols and laughter. Thank you for celebrating with us.",
+          "photoTag": "🎄 Merry Christmas",
+          "productNote": "Merry Christmas! Hand-painted and shipped free across India."
+        }
+      ]
+    },
+
+    {
       "key": "holi",
       "name": "Holi",
       "active": false,

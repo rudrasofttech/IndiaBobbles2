@@ -1,0 +1,206 @@
+/* =====================================================================
+   CHRISTMAS – colours and decoration
+   Lives in /theme/khichdi/css/festivals/christmas.css
+   Everything is scoped to .fest-christmas (added to <body> only while Christmas runs).
+   Raise "cssVersion" in App_Data/festivals.json after editing this file.
+   ===================================================================== */
+.fest-christmas {
+    /* Site colours: the shop's purple becomes pine green while Christmas runs */
+    --ib-p: #0f3d2e;
+    --ib-p2: #17573f;
+    --ib-p3: #1d6b4d;
+    --ib-y2: #fff3d6;
+    --ib-on-dark: #dcebe2;
+    --ib-on-dark2: #bfd6c9;
+    --ib-line: #e3ebe6;
+    --ib-bg: #f7faf8;
+    --ib-grey-btn: #edf3ef;
+    --ib-grad-radial: radial-gradient(circle at 75% 40%, var(--ib-p3) 0, var(--ib-p) 58%);
+    --ib-grad-linear: linear-gradient(90deg, var(--ib-p), var(--ib-p2));
+
+    /* Festival pieces */
+    --fx-ink: #0f3d2e;
+    --fx-accent: #ffc94d;
+    --fx-cream: #fff8ea;
+    --fx-line: #e9b9a4;
+    --fx-bar-bg: linear-gradient(90deg, #8f1023, #b8162c 50%, #8f1023);
+    --fx-bar-muted: #ffdcd6;
+    --fx-hero-bg: radial-gradient(ellipse at 75% 30%, #1f7552 0%, #0f4632 48%, #082a1e 100%);
+    --fx-gift-bg: linear-gradient(120deg, #fde4de, #fff1d2);
+    /* candy-cane edge on cards and boxes */
+    --fx-edge: repeating-linear-gradient(-45deg, #d42b3a 0 8px, #fff 8px 16px);
+    --fx-edge-h: 8px;
+    --fx-decor-h: 36px;
+
+    /* Headings, links, banners, window frame */
+    --fx-head: #a81429;
+    --fx-head-line: linear-gradient(90deg, #d42b3a, #ffc94d, #1c7a4a);
+    --fx-orn: "\1F384";                 /* Christmas tree */
+    --fx-link: #0f6b47;
+    --fx-link-hover: #a81429;
+    --fx-link-line: #ffc94d;
+    --fx-banner: radial-gradient(circle at 88% 20%, rgba(255,201,77,.28), transparent 38%),
+                 linear-gradient(120deg, #0b3325, #17573f 60%, #0f3d2e);
+    --fx-banner-head: #fff;
+    --fx-card-line: #d5e4da;
+    --fx-glow: 0 10px 28px rgba(15,61,46,.22);
+    --fx-frame: repeating-linear-gradient(-45deg, #d42b3a 0 10px, #fff 10px 20px);
+    --fx-frame-w: 7px;
+    --fx-select: #ffe3a3;
+}
+
+/* ---------- Header: snow white, with fairy lights hanging below ---------- */
+.fest-christmas .ib-header { background: #fff; box-shadow: none; }
+
+.fest-christmas .fx-decor { background: linear-gradient(#fff, #eef5f1); }
+
+    .fest-christmas .fx-decor::before,
+    .fest-christmas .fx-decor::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 36' width='240' height='36'%3e%3cpath d='M0 3Q60 25 120 3Q180 25 240 3' fill='none' stroke='%2323402f' stroke-width='2'/%3e%3cpath d='M27 11h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M26 16q-4 7 4 14 8-7 4-14z' fill='%23e02b3c'/%3e%3cpath d='M28 19q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3cpath d='M87 11h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M86 16q-4 7 4 14 8-7 4-14z' fill='%23f2b01e'/%3e%3cpath d='M88 19q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3cpath d='M147 11h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M146 16q-4 7 4 14 8-7 4-14z' fill='%231e9e5a'/%3e%3cpath d='M148 19q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3cpath d='M207 11h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M206 16q-4 7 4 14 8-7 4-14z' fill='%232f7fd6'/%3e%3cpath d='M208 19q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3c/svg%3e") 50% 0 / 240px 36px repeat-x;
+        animation: fx-xmas-glow 2.4s ease-in-out infinite;
+    }
+
+    .fest-christmas .fx-decor::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 36' width='240' height='36'%3e%3cpath d='M57 14h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M56 19q-4 7 4 14 8-7 4-14z' fill='%231e9e5a'/%3e%3cpath d='M58 22q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3cpath d='M177 14h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M176 19q-4 7 4 14 8-7 4-14z' fill='%23e02b3c'/%3e%3cpath d='M178 22q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3cpath d='M117 3h6v5h-6z' fill='%2323402f'/%3e%3cpath d='M116 8q-4 7 4 14 8-7 4-14z' fill='%23f2b01e'/%3e%3cpath d='M118 11q-1 4 1 6' stroke='%23fff' stroke-width='1.4' fill='none' opacity='.7'/%3e%3c/svg%3e");
+        animation-delay: 1.2s;
+    }
+
+@keyframes fx-xmas-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .55; }
+}
+
+/* ---------- Homepage hero: falling snow, trees, gifts and snowmen ---------- */
+.fest-christmas .fx-hero .fx-l1,
+.fest-christmas .fx-hero .fx-l2 { overflow: hidden; }
+
+    .fest-christmas .fx-hero .fx-l1::before,
+    .fest-christmas .fx-hero .fx-l2::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -240px;
+        bottom: 0;
+        background: radial-gradient(circle at 24px 30px, rgba(255,255,255,0.95) 2.6px, transparent 3.3px), radial-gradient(circle at 120px 90px, rgba(255,255,255,0.85) 2.2px, transparent 2.9px), radial-gradient(circle at 200px 20px, rgba(255,255,255,0.9) 3px, transparent 3.7px), radial-gradient(circle at 70px 170px, rgba(255,255,255,0.9) 2.4px, transparent 3.1px), radial-gradient(circle at 180px 200px, rgba(255,255,255,0.85) 2.8px, transparent 3.5px), radial-gradient(circle at 228px 130px, rgba(255,255,255,0.8) 2px, transparent 2.7px);
+        background-size: 240px 240px;
+        animation: fx-xmas-snow-near 11s linear infinite;
+    }
+
+    .fest-christmas .fx-hero .fx-l2::before {
+        top: -160px;
+        background: radial-gradient(circle at 20px 60px, rgba(255,255,255,0.7) 1.4px, transparent 2.1px), radial-gradient(circle at 80px 20px, rgba(255,255,255,0.6) 1.2px, transparent 1.9px), radial-gradient(circle at 140px 100px, rgba(255,255,255,0.7) 1.5px, transparent 2.2px), radial-gradient(circle at 50px 130px, rgba(255,255,255,0.6) 1.3px, transparent 2.0px), radial-gradient(circle at 110px 150px, rgba(255,255,255,0.6) 1.2px, transparent 1.9px);
+        background-size: 160px 160px;
+        animation: fx-xmas-snow-far 14s linear infinite;
+    }
+
+@keyframes fx-xmas-snow-near { to { transform: translateY(240px); } }
+@keyframes fx-xmas-snow-far { to { transform: translateY(160px); } }
+
+/* Keep the snow faint behind the text */
+.fest-christmas .fx-hero .fx-l1,
+.fest-christmas .fx-hero .fx-l2 {
+    -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.3) 42%, #000 60%);
+    mask: linear-gradient(90deg, rgba(0,0,0,.3) 42%, #000 60%);
+}
+
+/* Snow on the ground */
+.fest-christmas .fx-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 44px;
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' width='1200' height='60' preserveAspectRatio='none'%3e%3cpath d='M0 34Q150 4 320 26T640 24 940 26 1200 16V60H0z' fill='%23dbe9f2'/%3e%3cpath d='M0 44Q200 22 420 40T820 36 1200 38V60H0z' fill='%23fff'/%3e%3c/svg%3e") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* Twinkling stars */
+.fest-christmas .fx-hero .fx-s {
+    width: 14px;
+    height: 14px;
+    background: #ffd976;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: fx-xmas-twinkle 2.6s ease-in-out infinite;
+}
+
+    .fest-christmas .fx-hero .fx-s:nth-of-type(2) { animation-delay: .9s; }
+    .fest-christmas .fx-hero .fx-s:nth-of-type(3) { animation-delay: 1.7s; }
+
+@keyframes fx-xmas-twinkle {
+    0%, 100% { opacity: .35; transform: scale(.75); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Row standing in the snow */
+.fest-christmas .fx-hero .fx-row { bottom: 12px; }
+.fest-christmas .fx-hero .fx-d {
+    width: 52px;
+    height: 61px;
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70' width='60' height='70'%3e%3cpath d='M26 58h8v10h-8z' fill='%237a4a24'/%3e%3cpath d='M30 6L52 60H8z' fill='%231c7a4a'/%3e%3cpath d='M30 6L52 60H30z' fill='%23145c38'/%3e%3cpath d='M14 45q16 9 33-1M19 32q11 7 22 0' stroke='%23ffd166' stroke-width='2.4' fill='none'/%3e%3ccircle cx='23' cy='42' r='3' fill='%23e02b3c'/%3e%3ccircle cx='38' cy='53' r='3' fill='%23ffd166'/%3e%3ccircle cx='34' cy='28' r='2.6' fill='%23e02b3c'/%3e%3ccircle cx='19' cy='55' r='2.6' fill='%23fff'/%3e%3cpath d='M30 0l2.4 5 5.6.6-4.2 3.6 1.3 5.4L30 11.800l-5.100 2.800 1.300-5.400L22 5.600l5.600-.6z' fill='%23ffc107'/%3e%3c/svg%3e") center bottom / contain no-repeat;
+}
+
+    .fest-christmas .fx-hero .fx-d:nth-child(2),
+    .fest-christmas .fx-hero .fx-d:nth-child(5) {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70' width='60' height='70'%3e%3cpath d='M8 38h44v30H8z' fill='%23d42b3a'/%3e%3cpath d='M30 38h22v30H30z' fill='%23b01c2e'/%3e%3cpath d='M5 30h50v10H5z' fill='%23e8404e'/%3e%3cpath d='M26 30h8v38h-8z' fill='%23ffd166'/%3e%3cpath d='M30 30Q12 30 14 20q3-8 16 10Q43 12 46 20q2 10-16 10z' fill='none' stroke='%23ffd166' stroke-width='4'/%3e%3c/svg%3e");
+        width: 40px;
+        height: 47px;
+        align-self: flex-end;
+    }
+
+    .fest-christmas .fx-hero .fx-d:nth-child(3) { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70' width='60' height='70'%3e%3ccircle cx='30' cy='52' r='17' fill='%23fff'/%3e%3ccircle cx='30' cy='27' r='12' fill='%23fff'/%3e%3cpath d='M30 35q14-2 12-12 2 10-5 14 8 4 9 15 0 14-14 17z' fill='%23d3e3ee'/%3e%3cpath d='M20 17h20M24 17V4h12v13' stroke='%2323303a' stroke-width='4' fill='%2323303a'/%3e%3cpath d='M24 13h12' stroke='%23e02b3c' stroke-width='3'/%3e%3ccircle cx='26' cy='25' r='1.700' fill='%2323303a'/%3e%3ccircle cx='34' cy='25' r='1.700' fill='%2323303a'/%3e%3cpath d='M30 28l9 3-9 1z' fill='%23f08a24'/%3e%3cpath d='M19 37q11 5 22 0' stroke='%23e02b3c' stroke-width='5' fill='none'/%3e%3ccircle cx='30' cy='48' r='1.700' fill='%2323303a'/%3e%3ccircle cx='30' cy='56' r='1.700' fill='%2323303a'/%3e%3c/svg%3e"); }
+
+.fest-christmas .ib-home .hero.fx-hero > .container { padding-bottom: 104px !important; }
+
+/* ---------- Trust strip ---------- */
+.fest-christmas :is(.ib-home, .ib-cust) .strip { background: #b8162c; color: #fff; }
+    .fest-christmas :is(.ib-home, .ib-cust) .strip i { color: var(--fx-accent); }
+
+/* ---------- Links and buttons with the purple written into the page ---------- */
+.fest-christmas :is(.ib-home, .ib-cust) a[style*="#330B3F"] { color: var(--fx-link) !important; }
+.fest-christmas .ib-mbar .btn-ib { background: var(--ib-p) !important; }
+
+/* ---------- Custom order pages (personal and bulk) ---------- */
+.fest-christmas .ib-cust .hero { background: var(--fx-hero-bg); }
+.fest-christmas .ib-cust h2 { color: var(--fx-head); }
+.fest-christmas .ib-cust .enq h2 { color: #fff; }
+.fest-christmas .ib-cust .switch,
+.fest-christmas .ib-cust .plan { background: #eef5f1; }
+.fest-christmas .ib-cust .sw-card:not(.on) { border-color: #a9c6b6; }
+    .fest-christmas .ib-cust .sw-card:not(.on):hover { border-color: var(--ib-p); }
+
+/* ---------- Footer ---------- */
+.fest-christmas .ib-footer > .ib-bottom { background: #082a1e; color: #a9c6b6; }
+.fest-christmas .ib-footer { background: #f1f6f3; border-top: 0; }
+    .fest-christmas .ib-footer::before {
+        content: "";
+        display: block;
+        height: 8px;
+        background: var(--fx-edge);
+    }
+
+@media (max-width: 991.98px) {
+    .fest-christmas .fx-hero .fx-l1,
+    .fest-christmas .fx-hero .fx-l2 {
+        -webkit-mask: linear-gradient(rgba(0,0,0,.3) 45%, #000 60%);
+        mask: linear-gradient(rgba(0,0,0,.3) 45%, #000 60%);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .fest-christmas { --fx-decor-h: 28px; }
+        .fest-christmas .fx-decor::before,
+        .fest-christmas .fx-decor::after { background-size: 187px 28px; }
+        .fest-christmas .fx-hero .fx-d { transform: scale(.85); transform-origin: 50% 100%; }
+    .fest-christmas .ib-home .hero.fx-hero > .container { padding-bottom: 84px !important; }
+}
+
+/* Respect "reduce motion": festival.css stops elements, this stops the drawn layers */
+@media (prefers-reduced-motion: reduce) {
+    .fest-christmas *::before,
+    .fest-christmas *::after { animation: none !important; }
+}
