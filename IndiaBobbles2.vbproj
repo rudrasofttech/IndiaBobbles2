@@ -955,6 +955,8 @@
     <Content Include="Views\Home\Shipping.vbhtml" />
     <Content Include="Views\Home\Payment.vbhtml" />
     <Content Include="Views\Home\CustomBobblehead.vbhtml" />
+    <Content Include="Views\Home\BulkBobblehead.vbhtml" />
+    <Content Include="Views\Shared\_OrderSwitch.vbhtml" />
     <Content Include="Views\CategoryTags\Create.vbhtml" />
     <Content Include="Views\CategoryTags\Delete.vbhtml" />
     <Content Include="Views\CategoryTags\Details.vbhtml" />
@@ -1040,6 +1042,8 @@
     <Content Include="theme\khichdi\img\Cult-India-Collectibles-Log.png" />
     <Content Include="theme\khichdi\img\cultindian.png" />
     <Content Include="theme\khichdi\img\daku-product-thumbnail.jpg" />
+    <Content Include="theme\khichdi\img\custom-bobble-bulk.svg" />
+    <Content Include="theme\khichdi\img\custom-bobble-personal.svg" />
     <Content Include="theme\khichdi\img\daku.jpg" />
     <Content Include="theme\khichdi\img\Download_on_the_App_Store_Badge_US-UK_135x40.svg" />
     <Content Include="theme\khichdi\img\Dr-Kalaam-Dreams-comp.jpg" />

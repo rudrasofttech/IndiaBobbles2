@@ -106,6 +106,11 @@ Public Module RouteConfig
             defaults:=New With {.controller = "Home", .action = "CustomBobblehead", .id = UrlParameter.Optional}
         )
         routes.MapRoute(
+            name:="BulkBobblehead",
+            url:="bulk-custom-bobbleheads",
+            defaults:=New With {.controller = "Home", .action = "BulkBobblehead", .id = UrlParameter.Optional}
+        )
+        routes.MapRoute(
             name:="Blog",
             url:="blog",
             defaults:=New With {.controller = "Articles", .action = "Index", .id = UrlParameter.Optional}

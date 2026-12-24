@@ -3,7 +3,7 @@
 End Code
 
 @section meta
-    <meta name="description" content="Free shipping across India on all India Bobbles orders. Delivery times, tracking, 7-day returns, damaged items and refunds explained." />
+    <meta name="description" content="Free shipping across India on all ready-made bobbleheads. Delivery times, tracking, 7-day returns, damaged items and refunds explained." />
 End Section
 
 <div class="ib-legal ib-ship container fullbody">
@@ -17,7 +17,7 @@ End Section
 
     <!-- Key facts -->
     <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3"><div class="fact"><i class="fa fa-truck" aria-hidden="true"></i><b>Free shipping</b><span>On every order across India</span></div></div>
+        <div class="col-6 col-lg-3"><div class="fact"><i class="fa fa-truck" aria-hidden="true"></i><b>Free shipping</b><span>On ready-made bobbleheads</span></div></div>
         <div class="col-6 col-lg-3"><div class="fact"><i class="fa fa-clock-o" aria-hidden="true"></i><b>Ships in 2 days</b><span>Packed within 2 business days</span></div></div>
         <div class="col-6 col-lg-3"><div class="fact"><i class="fa fa-undo" aria-hidden="true"></i><b>7-day returns</b><span>From the date of shipment</span></div></div>
         <div class="col-6 col-lg-3"><div class="fact"><i class="fa fa-shield" aria-hidden="true"></i><b>Damage covered</b><span>Replacement or refund</span></div></div>
@@ -46,7 +46,7 @@ End Section
             <div class="doc">
 
                 <h2 id="where" style="margin-top:0;">1. Where we ship</h2>
-                <p>We currently ship <b>only within India</b>. Shipping is <b>free on every order</b>, with no minimum order value. We mostly ship with <b>DTDC</b>. A few remote PIN codes may not be serviceable. If yours isn't, we'll contact you before shipping and refund you in full if we can't deliver.</p>
+                <p>We currently ship <b>only within India</b>. Shipping is <b>free on every ready-made order</b>, with no minimum order value. Shipping for custom bobbleheads is charged separately. We mostly ship with <b>DTDC</b>. A few remote PIN codes may not be serviceable. If yours isn't, we'll contact you before shipping and refund you in full if we can't deliver.</p>
 
                 <h2 id="timeline">2. Delivery times</h2>
                 <div class="timeline">
@@ -106,7 +106,7 @@ End Section
                 </ul>
 
                 <h2 id="custom">9. Custom bobbleheads</h2>
-                <p>Custom pieces are made to order, so the timeline is confirmed in your quote, plus the delivery times above. They can't be returned or cancelled once work has started, but our damage policy fully applies. See <a href="~/order-custom-bobbleheads">Custom Bobbleheads</a> for details.</p>
+                <p>Custom pieces are made to order, so the timeline is confirmed in your quote, plus the delivery times above. <b>Shipping is extra</b> on every custom order, personal or bulk, and we tell you the cost separately. They can't be returned or cancelled once work has started, but our damage policy fully applies. See <a href="~/order-custom-bobbleheads">Custom Bobbleheads</a> for details.</p>
 
                 <h2 id="contact">10. Contact us</h2>
                 <div class="contact-box d-flex justify-content-between align-items-center flex-wrap gap-3">
