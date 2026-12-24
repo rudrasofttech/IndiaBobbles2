@@ -307,7 +307,7 @@ End Section
                                 End If
                                 If o.ValidTo.HasValue Then note &= " · till " & o.ValidTo.Value.ToString("d MMM", inr)
 
-                                @<div class="@("of" & If(ok, "", " locked") & If(isBest, " best", "") & If(isApplied, " on", ""))">
+                                @<div class="@("of" & If(ok, "", " locked") & If(isBest, " best", "") & If(isApplied, " on", "") & If(IndiaBobbles.Festival.IsFestivalCode(o.Code), " fx-of", ""))">  @* FESTIVAL: fx-of *@
                                     <span class="cd">@o.Code</span>
                                     <div class="tx">
                                         <b>@o.Label()</b> @pitchText

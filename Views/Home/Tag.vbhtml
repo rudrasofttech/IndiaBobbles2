@@ -64,7 +64,7 @@ End Section
             <!-- Filter + sort -->
             <div class="ib-bar d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
                 <label class="d-flex align-items-center gap-2 mb-0">
-                    <input type="checkbox" id="ibInStock" class="form-check-input mt-0" /> Show in-stock only
+                    <input type="checkbox" id="ibInStock" class="form-check-input mt-0" /> Show available now only
                 </label>
                 <select id="ibSort" class="form-select form-select-sm" aria-label="Sort products">
                     <option value="featured">Sort: Featured</option>
@@ -74,7 +74,7 @@ End Section
             </div>
 
             <!-- Product grid -->
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mb-5" id="ibGrid">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mb-5 @(If(IndiaBobbles.Festival.IsOn, "fx-cards", ""))" id="ibGrid">  @* FESTIVAL: fx-cards *@
                 @For i As Integer = 0 To products.Count - 1
                     Dim item = products(i)
                     Dim url As String = urlHelper.Content("~/product/" & item.ID & "/" & IndiaBobbles.Utility.Slugify(item.Name))
@@ -95,7 +95,7 @@ End Section
                                     @<span class="ib-off">@offPct% OFF</span>
                                 End If
                                 @If item.OutofStock Then
-                                    @<span class="ib-oos-ov"><span>Out of stock</span></span>
+                                    @<span class="ib-oos-ov"><span>Available soon</span></span>
                                 End If
                             </a>
 
@@ -107,6 +107,7 @@ End Section
                                         @<s>₹@(item.MRP.ToString("#,##0.##", inr))</s>
                                     End If
                                 </div>
+                                @Html.Partial("~/Views/Shared/Festival/_Price.vbhtml", If(item.OutofStock, 0D, showPrice)) @* FESTIVAL *@
                                 <div class="ib-ship"><i class="fa fa-check" aria-hidden="true"></i> Free shipping</div>
 
                                 <div class="ib-actions">
@@ -116,7 +117,7 @@ End Section
                                             <button class="ib-btn ib-btn-p">Add to Cart</button>
                                         </form>
                                     Else
-                                        @<a class="ib-btn ib-btn-g" href="@url" title="Get an email when it's back"><i class="fa fa-bell" aria-hidden="true"></i> Notify me</a>
+                                        @<a class="ib-btn ib-btn-po" href="@(url)#preorder" title="Available soon. Pre-order to get first priority"><i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order</a>
                                     End If
                                 </div>
                             </div>
@@ -126,4 +127,4 @@ End Section
             </div>
         </div>
     End If
-</div>
+</div>

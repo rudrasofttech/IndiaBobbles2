@@ -10,7 +10,7 @@
 /.vs/IndiaBobbles2
 /IndiaBobbles2.vbproj.user
 /My Project/PublishProfiles/FolderProfile.pubxml.user
-
 # Videos and audio uploaded through Admin › Drive live on the server, not in git (up to 50 MB each)
 /drive/**/*.mp4
 /drive/**/*.mp3
+/drive/Videos

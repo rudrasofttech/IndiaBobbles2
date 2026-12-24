@@ -87,7 +87,7 @@ End Functions
         "@@type": "Offer",
         "priceCurrency": "INR",
         "price": "@(Model.SalePrice.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))",
-        "availability": "@(If(Model.OutofStock, "https://schema.org/OutOfStock", "https://schema.org/InStock"))"
+        "availability": "@(If(Model.OutofStock, "https://schema.org/PreOrder", "https://schema.org/InStock"))"
       }
     }
     </script>
@@ -126,50 +126,64 @@ End Section
             setTimeout(function () { box.classList.remove('flash'); }, 1600);
         });
 
-        function notifyMe(productId) {
-            var email = $('#notifyEmail').val().trim();
-            var honeypot = $('#notifyPhone').val();
-            var btn = $('#notifyBtn');
-            var msg = $('#notifyMsg');
+        // Mobile bar "Pre-order" / cards linking to #preorder: scroll to the form and focus the name box
+        function focusPreorder() {
+            var box = document.getElementById('preorder');
+            if (!box) return;
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () { $('#poName').trigger('focus'); }, 400);
+        }
+        $(document).on('click', '.js-preorder', function (e) { e.preventDefault(); focusPreorder(); });
+        if (location.hash === '#preorder') { $(focusPreorder); }
 
-            if (email === '') {
-                msg.removeClass('text-success text-danger').addClass('text-danger').text('Please enter your email address.');
-                return;
-            }
+        function preOrder(productId) {
+            var name = $('#poName').val().trim();
+            var email = $('#poEmail').val().trim();
+            var phone = $('#poPhone').val().trim();
+            var btn = $('#poBtn');
+            var msg = $('#poMsg');
+            var fail = function (t) { msg.removeClass('text-success').addClass('text-danger').text(t); };
 
-            // Basic client-side email format check
-            var emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
-            if (!emailRegex.test(email)) {
-                msg.removeClass('text-success text-danger').addClass('text-danger').text('Please enter a valid email address.');
-                return;
-            }
+            if (name === '') { fail('Please enter your name.'); return; }
+            if (phone.replace(/\D/g, '').length < 10) { fail('Please enter a valid 10-digit mobile number.'); return; }
+            if (!/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email)) { fail('Please enter a valid email address.'); return; }
 
-            // Disable button to prevent double submission
             btn.prop('disabled', true).text('Sending...');
             msg.text('');
 
             $.ajax({
-                url: '@Url.Action("NotifyMe", "Product")',
+                url: '@Url.Action("PreOrder", "Product")',
                 type: 'POST',
                 data: {
                     productId: productId,
+                    name: name,
                     email: email,
-                    honeypot: honeypot,
-                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    phone: phone,
+                    honeypot: $('#poWebsite').val(),
+                    __RequestVerificationToken: $('#preorder input[name="__RequestVerificationToken"]').val()
                 },
                 success: function (response) {
                     if (response.success) {
-                        $('#notifyEmail').val('');
-                        msg.removeClass('text-danger').addClass('text-success').text(response.message);
-                        btn.prop('disabled', true).text('Notified');
+                        $('#preorder .row input').prop('disabled', true);
+                        var first = name.split(' ')[0];
+                        msg.removeClass('text-danger').addClass('text-success')
+                           .text('Thanks, ' + first + '! We\'ll contact you on ' + phone + ' or ' + email + ' as soon as ' + $('#preorder').data('name') + ' is ready.');
+                        btn.html('<i class="fa fa-check" aria-hidden="true"></i> Pre-order request sent');
+                        try { gtag('event', 'generate_lead', { item_id: String(productId), method: 'pre-order' }); } catch (e) { }
+
+                        // Offer a ready-made WhatsApp message so the request also lands in our WhatsApp chats
+                        var box = $('#preorder');
+                        var waText = "Hi, I've pre-ordered " + box.data('name') + ". Name: " + name + ", Mobile: " + phone;
+                        $('#poWa').attr('href', box.data('wa') + '?message=' + encodeURIComponent(waText)).show();
+                        $('.js-wa-help').hide();
                     } else {
-                        msg.removeClass('text-success').addClass('text-danger').text(response.message);
-                        btn.prop('disabled', false).text('Notify me');
+                        fail(response.message);
+                        btn.prop('disabled', false).html('<i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order now');
                     }
                 },
                 error: function () {
-                    msg.removeClass('text-success').addClass('text-danger').text('Something went wrong. Please try again.');
-                    btn.prop('disabled', false).text('Notify me');
+                    fail('Something went wrong. Please try again.');
+                    btn.prop('disabled', false).html('<i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order now');
                 }
             });
         }
@@ -198,7 +212,7 @@ End Section
 
     <meta property="product:price:amount" content="@Model.SalePrice.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" />
     <meta property="product:price:currency" content="INR" />
-    <meta property="product:availability" content="@(If(Model.OutofStock, "out of stock", "in stock"))" />
+    <meta property="product:availability" content="@(If(Model.OutofStock, "preorder", "in stock"))" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@metaTitle" />
@@ -220,12 +234,15 @@ End Section
         <div class="col-md-6">
             @If photos.Count > 0 Then
                 @<div>
-                    <div class="main-img" id="ibMainWrap" title="Click to enlarge">
+                    <div class="main-img @(If(IndiaBobbles.Festival.IsOn, "fx-photo", ""))" id="ibMainWrap" title="Click to enlarge">  @* FESTIVAL: fx-photo *@
+                        @If IndiaBobbles.Festival.IsOn Then
+                            @<span class="fx-tag">@(IndiaBobbles.Festival.PhotoTag)</span>
+                        End If
                         @If Model.Handmade Then
                             @<span class="img-badge badge-hp"><i class="fa fa-paint-brush" aria-hidden="true"></i> Hand-painted</span>
                         End If
                         @If Model.OutofStock Then
-                            @<span class="img-badge badge-oos">Out of stock</span>
+                            @<span class="img-badge badge-oos">Available soon</span>
                         End If
                         <img id="ibMainImg" src="@mainPhoto" alt="@mainAlt" />
                         <span class="zoom-hint"><i class="fa fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
@@ -272,6 +289,11 @@ End Section
                     @<div class="lowest"><i class="fa fa-tag" aria-hidden="true"></i> Get it for <b>₹@(bestOnePrice.ToString("#,##0", inr))</b> with @bestOne.Code</div>
                 End If*@
             <div class="tax mb-3">Inclusive of all taxes · Free shipping across India</div>
+            @Html.Partial("~/Views/Shared/Festival/_Pdp.vbhtml", If(Model.OutofStock, 0D, Model.SalePrice)) @* FESTIVAL *@
+            @* FESTIVAL: greeting line when there is no festival price *@
+            @If IndiaBobbles.Festival.IsOn AndAlso Not IndiaBobbles.Festival.PriceAfter(Model.SalePrice).HasValue Then
+                @<div class="fx-note"><span aria-hidden="true">@(IndiaBobbles.Festival.Icon)</span> @(IndiaBobbles.Festival.ProductNote)</div>
+            End If
 
             <!-- Offers -->
             @If offerCount > 0 Then
@@ -290,7 +312,7 @@ End Section
                         End If
                         If o.MinAmount > 0 AndAlso cartValue < o.MinAmount Then note = "On orders of ₹" & o.MinAmount.ToString("#,##0", inr) & " or more"
                         If o.ValidTo.HasValue Then note &= " · till " & o.ValidTo.Value.ToString("d MMM", inr)
-                        @<div class="of">
+                        @<div class="of @(If(IndiaBobbles.Festival.IsFestivalCode(o.Code), "fx-of", ""))">  @* FESTIVAL: fx-of *@
                             <span class="cd">@o.Code</span>
                             <div class="tx"><b>@o.Label()</b> @pitchText<small>@note</small></div>
                         </div>
@@ -301,7 +323,11 @@ End Section
 
             <div class="trust mb-4">
                 <div><i class="fa fa-truck" aria-hidden="true"></i>Free delivery across India</div>
-                <div><i class="fa fa-clock-o" aria-hidden="true"></i>Dispatched in 2 business days</div>
+                @If Model.OutofStock Then
+                    @<div><i class="fa fa-star" aria-hidden="true"></i>Pre-orders get first priority</div>
+                Else
+                    @<div><i class="fa fa-clock-o" aria-hidden="true"></i>Dispatched in 2 business days</div>
+                End If
                 <div><i class="fa fa-paint-brush" aria-hidden="true"></i>Hand-painted by artists</div>
                 <div><i class="fa fa-lock" aria-hidden="true"></i>UPI, cards, net banking</div>
             </div>
@@ -311,28 +337,44 @@ End Section
                     <button class="btn btn-ib w-100"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Add to Cart</button>
                 </form>
             Else
-                @<div class="mb-3">
+                @<div class="ib-preorder mb-3" id="preorder" data-name="@Model.Name" data-wa="@Url.Action("WhatsAppRedirect", "Home")">
                     @Html.AntiForgeryToken()
-                    <button type="button" class="btn btn-outline-secondary w-100 mb-2" disabled>Out of stock</button>
-                    <p class="small mb-2">Get an email as soon as it's back in stock:</p>
-                    <div class="d-flex">
-                        <input type="email" id="notifyEmail" class="form-control me-2" placeholder="Your email" maxlength="250" />
-                        <button type="button" class="btn btn-dark" id="notifyBtn" onclick="notifyMe(@Model.ID)">Notify me</button>
+                    <div class="po-head"><i class="fa fa-hourglass-half" aria-hidden="true"></i> Available soon</div>
+                    <p class="small mb-2">This bobblehead isn't available right now, but you can pre-order it. Leave your details and we'll contact you as soon as it's ready.</p>
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <input type="text" id="poName" class="form-control" placeholder="Your name" maxlength="100" autocomplete="name" aria-label="Your name" />
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="tel" id="poPhone" class="form-control" placeholder="Mobile number" maxlength="20" autocomplete="tel" inputmode="tel" aria-label="Mobile number" />
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="email" id="poEmail" class="form-control" placeholder="Email address" maxlength="250" autocomplete="email" aria-label="Email address" />
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-ib w-100" id="poBtn" onclick="preOrder(@Model.ID)"><i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order now</button>
+                        </div>
                     </div>
-                    <input type="text" id="notifyPhone" name="phone" style="display:none;" tabindex="-1" autocomplete="off" />
-                    <div id="notifyMsg" class="mt-2 small"></div>
+                    <input type="text" id="poWebsite" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
+                    <div id="poMsg" class="mt-2 small" role="status"></div>
+                    <a id="poWa" class="btn btn-wa po-wa w-100 mt-2" target="_blank" rel="noopener" href="#" style="display:none;">
+                        <i class="fa fa-whatsapp" aria-hidden="true"></i> Also confirm on WhatsApp
+                    </a>
+                    <p class="po-note mb-0">No payment now. We'll confirm the price and delivery time with you first.</p>
                 </div>
             End If
 
-            <a target="_blank" rel="noopener" class="btn btn-wa w-100 mb-3" href="@waUrl">
+            <a target="_blank" rel="noopener" class="btn btn-wa js-wa-help w-100 mb-3" href="@waUrl">
                 <i class="fa fa-whatsapp" aria-hidden="true"></i> Questions? Chat with us on WhatsApp
             </a>
 
-            <p class="small-links mb-0">
-                <i class="fa fa-undo" aria-hidden="true"></i> 7-day returns (store credit) ·
-                <a href="~/shipping-policy">Shipping &amp; Returns</a> ·
-                <a href="https://indiabobbles.tawk.help" target="_blank" rel="noopener">Help Centre</a>
-            </p>
+            @If Not Model.OutofStock Then
+                @<p class="small-links mb-0">
+                    <i class="fa fa-undo" aria-hidden="true"></i> 7-day returns (store credit) ·
+                    <a href="~/shipping-policy">Shipping &amp; Returns</a> ·
+                    <a href="https://indiabobbles.tawk.help" target="_blank" rel="noopener">Help Centre</a>
+                </p>
+            End If
         </div>
     </div>
 
@@ -382,7 +424,9 @@ End Section
                     @If Has(Model.CountryofOrigin) Then
                         @<div><span>Country of origin</span><span>@Model.CountryofOrigin</span></div>
                     End If
-                    @If Has(Model.ShippingTime) Then
+                    @If Model.OutofStock Then
+                        @<div><span>Shipping time</span><span>Ships once it's ready</span></div>
+                    ElseIf Has(Model.ShippingTime) Then
                         @<div><span>Shipping time</span><span>@Model.ShippingTime</span></div>
                     End If
                 </div>
@@ -396,8 +440,15 @@ End Section
             <!-- Shipping & returns -->
             <div class="tab-pane fade" id="tab-shipping" role="tabpanel">
                 <ul class="story ps-3">
+                    @If Model.OutofStock Then
+                        @<li><b>Pre-order:</b> this bobblehead ships once it's ready. We'll confirm the delivery date with you before you pay, and pre-orders are dispatched first.</li>
+                    End If
                     <li><b>Free shipping</b> on every order across India.</li>
-                    <li>Dispatched within <b>2 business days</b>. Delivery in 2–3 days to metro cities, up to 8–10 working days elsewhere.</li>
+                    @If Model.OutofStock Then
+                        @<li>Once dispatched, delivery takes 2–3 days to metro cities, up to 8–10 working days elsewhere.</li>
+                    Else
+                        @<li>Dispatched within <b>2 business days</b>. Delivery in 2–3 days to metro cities, up to 8–10 working days elsewhere.</li>
+                    End If
                     <li><b>7-day returns</b> from shipment, refunded as store credit. Items must be unused and in original packaging.</li>
                     <li><b>Damaged in transit?</b> Email photos to <a href="mailto:indiabobbles@rudrasofttech.com">indiabobbles@rudrasofttech.com</a> within 4 hours of delivery for a replacement or refund.</li>
                 </ul>
@@ -429,11 +480,20 @@ End Section
 </div>
 
 <!-- Mobile sticky Add to Cart (price + coupon count) -->
+@Code
+    ' FESTIVAL: festival price for the phone bar (Nothing when no festival offer is running)
+    Dim festPrice As Decimal? = Nothing
+    If Not Model.OutofStock Then festPrice = IndiaBobbles.Festival.PriceAfter(Model.SalePrice)
+    Dim festIcon As String = IndiaBobbles.Festival.Icon
+    Dim festName As String = IndiaBobbles.Festival.Name
+End Code
 <div class="ib-mbar">
     <div class="pb">
         <span class="price">₹@(salePrice)</span>
-        @If offerCount > 0 Then
-            @<a href="#ibOffers" class="mcoup js-offers"><i class="fa fa-ticket" aria-hidden="true"></i><u>Up to ₹@(maxSave.ToString("#,##0", inr)) off via @offerCount coupon @(If(offerCount = 1, "code", "codes"))</u></a>
+        @If festPrice.HasValue Then
+            @<a href="#ibOffers" class="mcoup js-offers">@(festIcon) <u>₹@(festPrice.Value.ToString("#,##0", inr)) with @(festName) code</u></a>
+        ElseIf offerCount > 0 Then
+            @<a href="#ibOffers" class="mcoup js-offers"><i class="fa fa-ticket" aria-hidden="true"></i><u>Up to ₹@(maxSave.ToString("#,##0", inr)) off via @(offerCount) coupon @(If(offerCount = 1, "code", "codes"))</u></a>
         End If
     </div>
     @If Not Model.OutofStock Then
@@ -441,6 +501,6 @@ End Section
             <button class="btn btn-ib" style="background:#330B3F;color:#fff;font-weight:700;border-radius:8px;padding:.6rem 1.4rem;">Add to Cart</button>
         </form>
     Else
-        @<span class="badge bg-secondary p-2">Out of stock</span>
+        @<a href="#preorder" class="btn btn-ib js-preorder" style="background:#330B3F;color:#fff;font-weight:700;border-radius:8px;padding:.6rem 1.4rem;">Pre-order</a>
     End If
 </div>

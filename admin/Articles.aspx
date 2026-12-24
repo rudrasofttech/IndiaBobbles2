@@ -3,7 +3,7 @@
 <%@ Register Src="~/admin/controls/Message.ascx" TagPrefix="uc1" TagName="Message" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    
+    <script src="https://www.webstats.co.in/embed/views.js" data-site="2" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="Body" runat="server">
@@ -89,7 +89,11 @@
                             Text='<%# If(Convert.ToBoolean(If(IsDBNull(Eval("Sitemap")), False, Eval("Sitemap"))), "<i class=""fa fa-check""></i> Yes", "<i class=""fa fa-minus""></i> No") %>' />
                     </ItemTemplate>
                 </asp:TemplateField>
-
+                <asp:TemplateField HeaderText="Views">
+                    <ItemTemplate>
+                        <span data-webstats="views" data-path='<%#: "/blog/" & Convert.ToString(Eval("URL")) %>' data-label="{n}">–</span>
+                    </ItemTemplate>
+                </asp:TemplateField>
                 <asp:TemplateField HeaderText="Created" SortExpression="DateCreated">
                     <ItemTemplate><span class="ar-date"><%# Convert.ToDateTime(Eval("DateCreated")).ToString("d MMM yyyy") %></span></ItemTemplate>
                 </asp:TemplateField>

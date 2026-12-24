@@ -75,7 +75,11 @@ End Section
 <div class="ib-home">
 
     <!-- ============ Hero ============ -->
-    <section class="hero">
+    @* FESTIVAL: festival hero while one is running, normal hero otherwise *@
+    @If IndiaBobbles.Festival.ShowHero Then
+        Html.RenderPartial("~/Views/Shared/Festival/_Hero.vbhtml", heroPics)
+    Else
+    @<section class="hero">
         <div class="container py-5">
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
@@ -100,6 +104,7 @@ End Section
             </div>
         </div>
     </section>
+    End If @* /FESTIVAL *@
 
     <!-- ============ Trust strip ============ -->
     <div class="strip">
@@ -123,7 +128,7 @@ End Section
                     <a href="~/tag/collectibles" class="fw-bold text-decoration-none" style="color:#330B3F">View all <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
-                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 @(If(IndiaBobbles.Festival.IsOn, "fx-cards", ""))">  @* FESTIVAL: fx-cards *@
                     @For Each item In highlights
                         Dim productUrl As String = ProductLink(item, Url)
                         Dim hasDiscount As Boolean = item.MRP > item.SalePrice
@@ -140,7 +145,7 @@ End Section
                                         @<span class="ib-off">@offPct% OFF</span>
                                     End If
                                     @If item.OutofStock Then
-                                        @<span class="ib-oos">Out of stock</span>
+                                        @<span class="ib-oos">Available soon</span>
                                     End If
                                 </a>
                                 <div class="ib-body">
@@ -151,6 +156,7 @@ End Section
                                             @<s>₹@(item.MRP.ToString("#,##0.##", inr))</s>
                                         End If
                                     </div>
+                                    @Html.Partial("~/Views/Shared/Festival/_Price.vbhtml", If(item.OutofStock, 0D, showPrice)) @* FESTIVAL *@
                                     <div class="ib-ship"><i class="fa fa-check" aria-hidden="true"></i> Free shipping</div>
                                     <div class="ib-actions">
                                         <a class="ib-btn ib-btn-o" href="@productUrl">View</a>
@@ -159,7 +165,7 @@ End Section
                                                 <button class="ib-btn ib-btn-p">Add to Cart</button>
                                             </form>
                                         Else
-                                            @<a class="ib-btn ib-btn-g" href="@productUrl"><i class="fa fa-bell" aria-hidden="true"></i> Notify me</a>
+                                            @<a class="ib-btn ib-btn-po" href="@(productUrl)#preorder" title="Available soon. Pre-order to get first priority"><i class="fa fa-bookmark" aria-hidden="true"></i> Pre-order</a>
                                         End If
                                     </div>
                                 </div>
@@ -170,6 +176,8 @@ End Section
             </div>
         </section>
     End If
+
+    @Html.Partial("~/Views/Shared/Festival/_Gifts.vbhtml") @* FESTIVAL *@
 
     <!-- ============ Custom bobbleheads ============ -->
     <section class="sec pt-0">
@@ -217,4 +225,4 @@ End Section
             </div>
         </div>
     </section>*@
-</div>
+</div>

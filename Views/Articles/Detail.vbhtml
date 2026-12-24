@@ -565,6 +565,7 @@ End Code
             if (window.bootstrap && bootstrap.Carousel) bootstrap.Carousel.getOrCreateInstance(this, { interval: false });
         });
     </script>
+    <script src="https://www.webstats.co.in/embed/views.js" data-site="2" defer></script>
 End Section
 
 @section meta
@@ -624,8 +625,9 @@ End If
                                 @<span class="upd">Updated @updated.Value.ToString("MMM yyyy")</span>
                             End If
                             <span>
-                                <i class="fa fa-clock-o" aria-hidden="true"></i>  @readMins min read
+                                <i class="fa fa-clock-o" aria-hidden="true"></i>  @readMins min to read
                             </span>
+                            <span data-webstats="views" data-path='@Html.Raw("/blog/" & Model.URL)' data-label="Read {n} times"></span>
                         </div>
                         <div class="share">
                             <a class="wa" href="https://wa.me/?text=@titleEnc%20@shareEnc" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
@@ -662,6 +664,7 @@ End If
                                                         @<span class="off">@(Math.Round((p.MRP - p.SalePrice) * 100 / p.MRP))% OFF</span>
                                                     End If
                                                 </div>
+                                                @Html.Partial("~/Views/Shared/Festival/_Price.vbhtml", If(p.OutofStock, 0D, p.SalePrice)) @* FESTIVAL *@
                                                 @If p.OutofStock Then
                                                     @<a class="btn" href="@pUrl">Notify me</a>
                                                 Else
@@ -677,8 +680,9 @@ End If
                     Else
                         @<div class="promo d-flex justify-content-between align-items-center flex-wrap gap-3 my-5">
                             <div>
-                                <h3>🎭 Meet the characters</h3>
-                                <p class="mb-0">Bring Daku Sambhar Singh, Chhote Bachchan and friends home, hand-painted and shipped free.</p>
+                                @* FESTIVAL: festival wording while one is running *@
+                                <h3>@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.Icon & " " & IndiaBobbles.Festival.PromoTitle, "🎭 Meet the characters"))</h3>
+                                <p class="mb-0">@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.PromoText, "Bring Daku Sambhar Singh, Chhote Bachchan and friends home, hand-painted and shipped free."))</p>
                             </div>
                             <a class="btn btn-ibp" href="~/tag/collectibles">Shop bobbleheads <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                         </div>
@@ -772,8 +776,9 @@ End If
                 <a href="~/blog" class="d-inline-block mt-3 fw-bold text-decoration-none" style="color:#330B3F;">All posts <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
 
                 <div class="side-shop">
-                    <h5 class="fw-bold mb-2">Hand-painted bobbleheads</h5>
-                    <p>Bollywood legends and Indian icons. Free shipping across India.</p>
+                    @* FESTIVAL: festival wording while one is running *@
+                    <h5 class="fw-bold mb-2">@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.Icon & " " & IndiaBobbles.Festival.SideTitle, "Hand-painted bobbleheads"))</h5>
+                    <p>@(If(IndiaBobbles.Festival.Gifting, IndiaBobbles.Festival.SideText, "Bollywood legends and Indian icons. Free shipping across India."))</p>
                     <a class="btn w-100" href="~/tag/collectibles">Shop now</a>
                 </div>
             </aside>

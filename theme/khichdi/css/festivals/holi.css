@@ -1,0 +1,73 @@
+/* =====================================================================
+   HOLI – example of a second festival (turn it on in festivals.json)
+   Put in /theme/khichdi/css/festivals/holi.css
+   Copy this file to start any new festival: rename, change the colours,
+   and redraw .fx-decor / .fx-l1 / .fx-l2 / .fx-s / .fx-d.
+   ===================================================================== */
+.fest-holi {
+    --fx-ink: #330B3F;
+    --fx-accent: #ff3d7f;
+    --fx-cream: #fff0f6;
+    --fx-line: #ff9fc2;
+    --fx-bar-bg: linear-gradient(90deg, #ff3d7f, #ff9f1c 35%, #2ec4b6 70%, #7b2ff7);
+    --fx-hero-bg: radial-gradient(ellipse at 75% 30%, #5a1870 0%, #330B3F 60%);
+    --fx-gift-bg: linear-gradient(120deg, #ffe1ef, #e3f7ff);
+    /* colour dots along the top of cards and boxes */
+    --fx-edge: radial-gradient(circle at 5px 5px, #ff3d7f 3.5px, transparent 4px) 0 0 / 30px 10px repeat-x,
+               radial-gradient(circle at 5px 5px, #ff9f1c 3.5px, transparent 4px) 10px 0 / 30px 10px repeat-x,
+               radial-gradient(circle at 5px 5px, #2ec4b6 3.5px, transparent 4px) 20px 0 / 30px 10px repeat-x;
+    --fx-edge-h: 10px;
+    --fx-decor-h: 10px;
+}
+
+/* Thin rainbow strip under the header */
+.fest-holi .fx-decor { background: linear-gradient(90deg, #ff3d7f, #ff9f1c, #ffd23f, #2ec4b6, #3a86ff, #7b2ff7); }
+
+/* Hero: soft colour clouds (gulal) */
+.fest-holi .fx-hero .fx-l1 {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(255,61,127,.45), transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(46,196,182,.40), transparent 30%),
+        radial-gradient(circle at 70% 85%, rgba(255,159,28,.40), transparent 30%),
+        radial-gradient(circle at 30% 90%, rgba(123,47,247,.40), transparent 30%);
+}
+
+/* Colour splashes in place of diyas */
+.fest-holi .fx-hero .fx-d { width: 34px; height: 34px; border-radius: 50%; opacity: .9; animation: fx-holi-pop 2.6s ease-in-out infinite; }
+.fest-holi .fx-hero .fx-d:nth-child(1) { background: #ff3d7f; }
+.fest-holi .fx-hero .fx-d:nth-child(2) { background: #ff9f1c; animation-delay: .4s; }
+.fest-holi .fx-hero .fx-d:nth-child(3) { background: #ffd23f; animation-delay: .8s; }
+.fest-holi .fx-hero .fx-d:nth-child(4) { background: #2ec4b6; animation-delay: 1.2s; }
+.fest-holi .fx-hero .fx-d:nth-child(5) { background: #3a86ff; animation-delay: 1.6s; }
+.fest-holi .fx-hero .fx-d:nth-child(6) { background: #7b2ff7; animation-delay: 2s; }
+
+@keyframes fx-holi-pop {
+    0%, 100% { transform: scale(.8); }
+    50% { transform: scale(1.1); }
+}
+
+.fest-holi .fx-gift .fx-box b { color: #ffd23f; }
+
+/* ---------- Page colours + frame ---------- */
+.fest-holi {
+    --fx-head: #c2185b;                 /* gulal pink */
+    --fx-head-line: linear-gradient(90deg, #ff3d7f, #ff9f1c, #ffd23f, #2ec4b6, #3a86ff, #7b2ff7);
+    --fx-orn: "\1F3A8";                 /* palette */
+    --fx-link: #6a1fd0;
+    --fx-link-hover: #c2185b;
+    --fx-link-line: #2ec4b6;
+    --fx-banner: radial-gradient(circle at 10% 20%, rgba(255,61,127,.55), transparent 35%),
+                 radial-gradient(circle at 90% 30%, rgba(46,196,182,.50), transparent 35%),
+                 radial-gradient(circle at 60% 110%, rgba(255,159,28,.55), transparent 40%),
+                 #330B3F;
+    --fx-banner-head: #fff;
+    --fx-card-line: #ffc2d9;
+    --fx-glow: 0 10px 28px rgba(255,61,127,.25);
+    /* frame: a rainbow ring around the window */
+    --fx-frame: conic-gradient(from 0deg at 50% 50%, #ff3d7f, #ff9f1c, #ffd23f, #2ec4b6, #3a86ff, #7b2ff7, #ff3d7f);
+    --fx-frame-w: 6px;
+    --fx-select: #ffd23f;
+}
+
+/* Fireworks colours, if you ever turn "fireworks" on for Holi */
+.fest-holi { --fx-fire: #ff3d7f, #ff9f1c, #ffd23f, #2ec4b6, #3a86ff, #b388ff; }
