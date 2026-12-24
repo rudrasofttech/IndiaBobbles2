@@ -11,7 +11,7 @@
     <meta name="google-site-verification" content="rtXgIUyaLbBtd_tsln3F6ZB9ZboSPHZe7K_zB6uRgv8" />
     <link rel="shortcut icon" href="~/theme/khichdi/favicon.jpg" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous" />
-    <link href="~/theme/khichdi/css/indiabobbles.css" rel="stylesheet" />
+    <link href="~/theme/khichdi/css/indiabobbles.css?v=3" rel="stylesheet" />
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" />
     
     @* FESTIVAL – festival styles, only loaded while a festival is running (see App_Data/festivals.json) *@
@@ -25,6 +25,25 @@
     @Code
         Dim om = New IndiaBobbles.OrderManager()
         Dim o As IndiaBobbles.Order = om.GetCart()
+
+        ' Which header menu link to highlight, worked out from the page address
+        Dim navPath As String = Request.AppRelativeCurrentExecutionFilePath.ToLowerInvariant() & "/"
+        Dim navActive As String = ""
+        If navPath.StartsWith("~/tag/") OrElse navPath.StartsWith("~/product/") Then
+            navActive = "bobbles"
+        ElseIf navPath.StartsWith("~/order-custom-bobbleheads/") OrElse navPath.StartsWith("~/bulk-custom-bobbleheads/") Then
+            navActive = "custom"
+        ElseIf navPath.StartsWith("~/blog/") Then
+            navActive = "blog"
+        ElseIf navPath.StartsWith("~/orders/") Then
+            navActive = "orders"
+        End If
+        Dim navClass = Function(key As String) As String
+                           Return If(key = navActive, "active", "")
+                       End Function
+        Dim navCurrent = Function(key As String) As String
+                             Return If(key = navActive, "true", Nothing)
+                         End Function
     End Code
 
     <div id="fb-root"></div>
@@ -66,10 +85,10 @@
 
             <div class="collapse navbar-collapse" id="ibNav">
                 <ul class="navbar-nav mx-lg-auto">
-                    <li class="nav-item"><a href="~/tag/collectibles" class="nav-link">Bobbles</a></li>
-                    <li class="nav-item"><a href="~/order-custom-bobbleheads" class="nav-link">Custom</a></li>
-                    <li class="nav-item"><a href="~/blog" class="nav-link">Blog</a></li>
-                    <li class="nav-item"><a href="~/orders" class="nav-link">My Orders</a></li>
+                    <li class="nav-item"><a href="~/tag/collectibles" class="nav-link @navClass("bobbles")" aria-current="@navCurrent("bobbles")">Bobbles</a></li>
+                    <li class="nav-item"><a href="~/order-custom-bobbleheads" class="nav-link @navClass("custom")" aria-current="@navCurrent("custom")">Custom</a></li>
+                    <li class="nav-item"><a href="~/blog" class="nav-link @navClass("blog")" aria-current="@navCurrent("blog")">Blog</a></li>
+                    <li class="nav-item"><a href="~/orders" class="nav-link @navClass("orders")" aria-current="@navCurrent("orders")">My Orders</a></li>
                     <li class="nav-item"><a href="https://indiabobbles.tawk.help" target="_blank" rel="noopener" class="nav-link">Help</a></li>
                 </ul>
 
@@ -155,6 +174,7 @@
                         <li><a href="~/tag/collectibles">All Bobbles</a></li>
                         <li><a href="~/collectibles">Collectibles</a></li>
                         <li><a href="~/order-custom-bobbleheads">Custom Bobbleheads</a></li>
+                        <li><a href="~/bulk-custom-bobbleheads">Bulk Orders</a></li>
                         <li><a href="~/games">Games</a></li>
                         <li><a href="~/blog">Blog</a></li>
                     </ul>
@@ -193,7 +213,7 @@
         <!-- Trust strip -->
         <div class="ib-perks">
             <div class="container py-3 d-flex flex-wrap justify-content-center gap-4">
-                <span><i class="fa fa-truck" aria-hidden="true"></i>Free shipping across India</span>
+                <span><i class="fa fa-truck" aria-hidden="true"></i>Free shipping on ready-made bobbleheads</span>
                 <span><i class="fa fa-paint-brush" aria-hidden="true"></i>Hand-painted by artists</span>
                 <span><i class="fa fa-lock" aria-hidden="true"></i>Secure payments: UPI, cards, net banking</span>
                 <span><i class="fa fa-clock-o" aria-hidden="true"></i>Mon–Sat, 10 AM–6 PM IST</span>
