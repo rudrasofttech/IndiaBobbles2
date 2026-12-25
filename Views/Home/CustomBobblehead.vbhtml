@@ -66,12 +66,12 @@ End Section
                 <div class="col-lg-6">
                     <div class="kick">Custom bobbleheads · Hand-painted in India</div>
                     <h1>Your face. Our artists. <em>One-of-a-kind.</em></h1>
-                    <p class="mb-4">Send us a photo and our master artists will sculpt and hand-paint a bobblehead of you, your partner, your parents or your boss. A gift nobody else can give.</p>
+                    <p class="mb-4">Send us a photo and our master artists will sculpt and hand-paint a bobblehead of you, your partner, your parents or your boss.</p>
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-iby" href="#enquire">Get a Free Quote <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                         <a class="btn btn-ibw" href="#how">How it works</a>
                     </div>
-                    <p class="lead-time mt-4 mb-0"><i class="fa fa-clock-o" aria-hidden="true"></i><span><b>Please allow at least 1 week to make your bobblehead,</b> plus delivery time. We can't take rush orders.</span></p>
+                    <p class="lead-time mt-4 mb-0"><i class="fa fa-clock-o" aria-hidden="true"></i><span><b>Please allow at least 1 week to make your bobblehead,</b> plus delivery time.</span></p>
                 </div>
                 <div class="col-lg-6">
                     <div class="transform">
@@ -99,7 +99,7 @@ End Section
         <div class="container">
             <div class="text-center mb-5">
                 <h2>How a personal order works</h2>
-                <p class="lead-sm mb-0">From your photo to a finished piece, with your approval before it ships.</p>
+                @*<p class="lead-sm mb-0">From your photo to a finished piece, with your approval before it ships.</p>*@
             </div>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-4 gy-5 gx-lg-3">
                 <div class="col"><div class="step"><span class="num">1</span><i class="fa fa-camera" aria-hidden="true"></i><h5>Send your enquiry</h5><p>Share 2–3 clear photos, your idea, how many you need and by when.</p></div></div>
@@ -127,14 +127,14 @@ End Section
                 </div>
                 <div class="col-lg-7">
                     <h2>See every side before it ships</h2>
-                    <p class="mb-4">When your bobblehead is ready, we film it all the way round and send you the video on WhatsApp. You can check:</p>
+                    <p class="mb-4">We'll send you a WhatsApp video of your finished bobblehead. Check the:</p>
                     <div class="row g-3 mb-4">
-                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Likeness and design</b>The face, hairstyle, outfit and props</div></div></div>
-                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Colour and paint</b>The shades, finish and small painted details</div></div></div>
-                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Every side</b>Front, sides and back, in one all-round video</div></div></div>
-                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>The wobble</b>The head moving, so you know it bobbles properly</div></div></div>
+                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Likeness</b>face, hair, outfit and props</div></div></div>
+                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Paint</b>colours, finish and details</div></div></div>
+                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>Every side</b>front, sides and back</div></div></div>
+                        <div class="col-sm-6"><div class="check"><i class="fa fa-check" aria-hidden="true"></i><div><b>The wobble</b>the head bobbles properly</div></div></div>
                     </div>
-                    <p class="fw-bold mb-0">We ship only after you approve the video and payment is complete.</p>
+                    <p class="fw-bold mb-0">We ship only after your approval and full payment.</p>
                 </div>
             </div>
         </div>
@@ -287,7 +287,7 @@ End Section
                 </div>
                 <div class="accordion-item">
                     <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5">Do you take bulk or corporate orders?</button></h3>
-                    <div id="f5" class="accordion-collapse collapse" data-bs-parent="#custFaq"><div class="accordion-body">Yes, from 100 pieces. We make a master copy for you to approve before full production. <a href="~/bulk-custom-bobbleheads">See how bulk orders work</a>.</div></div>
+                    <div id="f5" class="accordion-collapse collapse" data-bs-parent="#custFaq"><div class="accordion-body">Yes, 100, 1,000 or more pieces. We make a master copy for you to approve before full production. <a href="~/bulk-custom-bobbleheads">See how bulk orders work</a>.</div></div>
                 </div>
             </div>
             <p class="text-center mt-4 mb-0">Not ready for custom? <a href="~/tag/collectibles" style="color:#330B3F;font-weight:700;">Browse our ready-made bobbleheads <i class="fa fa-arrow-right" aria-hidden="true"></i></a></p>

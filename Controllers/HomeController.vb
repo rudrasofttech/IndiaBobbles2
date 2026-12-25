@@ -74,7 +74,7 @@
     End Function
 
     ' POST: /home/bulkenquiry
-    ' A bulk order enquiry (100+ pieces) from /bulk-custom-bobbleheads.
+    ' A bulk order enquiry (any quantity) from /bulk-custom-bobbleheads.
     ' No payment is taken here: we email the team (and the customer). Every email is also saved in EmailMessages.
     <HttpPost>
     <ValidateAntiForgeryToken>
@@ -83,7 +83,7 @@
                          ByVal neededBy As String, ByVal city As String, ByVal idea As String,
                          ByVal honeypot As String) As JsonResult
         Const thanks As String = "Thank you! We have your enquiry and will reply with a quote. Next, share your photos or design on WhatsApp."
-        Const minQuantity As Integer = 100
+        Const minQuantity As Integer = 1
         Const minDays As Integer = 7
         Try
             ' Honeypot: bots fill hidden fields, humans don't
@@ -119,7 +119,7 @@
 
             Dim qty As Integer
             If Not Integer.TryParse(quantity, qty) OrElse qty < minQuantity OrElse qty > 100000 Then
-                Return Json(New With {.success = False, .message = "Bulk orders start at 100 pieces. For fewer, please use the personal order page."})
+                Return Json(New With {.success = False, .message = "Please enter a quantity from 1 to 100,000."})
             End If
 
             Dim istNow As DateTime = DateTime.UtcNow.AddHours(5.5)

@@ -18,7 +18,7 @@ End Code
                     <span class="sw-text">
                         <strong>Personal order</strong>
                         <b>1–3 pieces</b>
-                        <span>A one-off gift, sculpted from your photos</span>
+                        @*<span>A one-off gift, sculpted from your photos</span>*@
                         <em>@personalTag</em>
                     </span>
                     <img class="sw-one" src="~/theme/khichdi/img/custom-bobble-personal.svg" alt="" />
@@ -28,8 +28,8 @@ End Code
                 <a class="@bulkClass" href="~/bulk-custom-bobbleheads" aria-current="@bulkCurrent">
                     <span class="sw-text">
                         <strong>Bulk order</strong>
-                        <b>100 pieces or more</b>
-                        <span>One design made many times, for companies and events</span>
+                        <b>100, 1,000 or more</b>
+                        @*<span>One design made many times, for companies and events</span>*@
                         <em>@bulkTag</em>
                     </span>
                     <span class="sw-many" aria-hidden="true">
@@ -40,5 +40,6 @@ End Code
                 </a>
             </div>
         </nav>
+        <p class="mt-3 mb-0">Need 4–99 pieces? <a href="@Url.Action("WhatsAppRedirect", "Home", New With {.message = "Hi India Bobbles! I would like a quote for 4–99 custom bobbleheads."})" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
     </div>
 </div>
